@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CUE_H = 84; // label + circle + padding + bottom offset
-const CUE_W = 96;
 
 // "Scroll ⌄" hint at the bottom of the first screen (laptop and wider).
 // Shows only while the target section's cards are out of view and the page is at the top;
 // fades out on the first scroll. Clicking scrolls to the target.
 // It never covers content: centred when the space under `avoid` is free,
 // else in the empty right margin, else hidden (a cut-off row already says "more below").
-export default function ScrollCue({ target, avoid, label = "Scroll" }) {
-  const [spot, setSpot] = useState(null); // "center" | "corner" | null
+// With `overlap`, the last case shows it centred on a solid pill over the content instead.
+export default function ScrollCue({ target, avoid, label = "Scroll", targetName = "the next section", overlap = false }) {
+  const [spot, setSpot] = useState(null); // "center" | "corner" | "over" | null
+  const btn = useRef(null);
 
   useEffect(() => {
     const el = document.getElementById(target);
@@ -23,8 +24,9 @@ export default function ScrollCue({ target, avoid, label = "Scroll" }) {
       if (!a) return setSpot("center");
       const r = a.getBoundingClientRect();
       if (r.bottom + CUE_H <= window.innerHeight) return setSpot("center");
-      if (window.innerWidth - r.right >= CUE_W + 16) return setSpot("corner");
-      setSpot(null);
+      const w = btn.current?.offsetWidth || 96;
+      if (window.innerWidth - r.right >= w + 16) return setSpot("corner");
+      setSpot(overlap ? "over" : null);
     };
     update();
     // Re-check once fonts and images have settled the layout.
@@ -38,18 +40,20 @@ export default function ScrollCue({ target, avoid, label = "Scroll" }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [target, avoid]);
+  }, [target, avoid, overlap]);
 
   const show = spot !== null;
   const place = spot === "corner" ? "right-4" : "left-1/2 -translate-x-1/2";
+  const pill = spot === "over" ? "rounded-2xl bg-bg/90 shadow-[0_4px_16px_rgba(28,41,32,.12)] backdrop-blur-sm" : "bg-transparent";
   return (
     <button
+      ref={btn}
       type="button"
       onClick={() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" })}
-      aria-label={`${label} to ${target === "work-a" ? "selected projects" : "the next section"}`}
+      aria-label={`${label} to ${targetName}`}
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
-      className={`fixed bottom-5 ${place} z-20 hidden cursor-pointer flex-col items-center gap-0.5 border-0 bg-transparent px-4 py-2 text-[13px] font-medium text-mu transition-opacity duration-500 hover:text-ac md:flex ${
+      className={`fixed bottom-5 ${place} z-20 hidden cursor-pointer flex-col items-center gap-0.5 border-0 ${pill} px-4 py-2 text-[13px] font-medium text-mu transition-opacity duration-500 hover:text-ac md:flex ${
         show ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >

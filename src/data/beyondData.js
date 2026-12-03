@@ -19,13 +19,6 @@ export const beyondLinks = [
     icon: "🛰️",
   },
   {
-    title: "Blog",
-    url: "https://rupesh4604.github.io/",
-    description: "Personal blog - notes, write-ups, and things I'm learning.",
-    category: "Writing",
-    icon: "✍️",
-  },
-  {
     title: "Quantum AI Hub",
     url: "https://quantum.rupeshmediboyina.dev/",
     description: "Papers, notes and experiments on quantum machine learning, from the basics to hybrid quantum-classical models.",
@@ -34,8 +27,8 @@ export const beyondLinks = [
   },
   {
     title: "ProdHub",
-    url: "https://my-productivity-hub-5a3ba.web.app/",
-    description: "AI-powered personal productivity hub - projects, tasks, habits, and smart scheduling.",
+    url: "https://prodhub.rupeshmediboyina.dev/",
+    description: "Goals, projects, tasks and habits in one place, as a web app and a Chrome side panel.",
     category: "Projects",
     icon: "🚀",
   },

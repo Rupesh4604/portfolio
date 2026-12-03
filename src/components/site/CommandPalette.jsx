@@ -28,7 +28,7 @@ const ITEMS = [
     hint: `${venueShort(p.venue)}, ${p.year}`,
     keywords: p.venue,
   })),
-  ...articles.map((p) => ({ group: "Writing", label: p.title, to: p.url, hint: "Post ↗", keywords: p.tags.join(" ") })),
+  ...articles.map((p) => ({ group: "Writing", label: p.title, to: p.url, hint: p.draft ? "Coming soon" : "Post", keywords: p.tags.join(" ") })),
   { group: "Links", label: "GitHub", to: links.github, hint: "↗" },
   { group: "Links", label: "Google Scholar", to: links.scholar, hint: "↗" },
   { group: "Links", label: "LinkedIn", to: links.linkedin, hint: "↗" },

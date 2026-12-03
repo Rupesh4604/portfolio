@@ -94,6 +94,15 @@ function applyMeta(html, route) {
   for (const [re, val] of pairs) {
     if (re.test(html)) html = html.replace(re, val);
   }
+  if (route.ogType) {
+    html = html.replace(/<meta\s+property="og:type"[^>]*>/i, `<meta property="og:type" content="${escapeHtml(route.ogType)}" />`);
+  }
+  // Draft posts: reachable from the site but kept out of search until they are written.
+  if (route.noindex) {
+    html = html
+      .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />')
+      .replace(/<meta\s+name="googlebot"[^>]*>\s*/i, '');
+  }
   return html;
 }
 
@@ -114,7 +123,7 @@ async function main() {
 
   // 404.html: served by Vercel with a 404 status for unknown paths; the app then shows NotFound.
   let notFound = template
-    .replace(/<title>[\s\S]*?<\/title>/, '<title>Page not found | M Rupesh Kumar Yadav</title>')
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>Page not found | Rupesh Mediboyina</title>')
     .replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
     .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />')
     .replace(/<meta\s+name="googlebot"[^>]*>\s*/i, '');

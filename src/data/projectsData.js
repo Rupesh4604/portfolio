@@ -1,5 +1,6 @@
 // Projects, shown the same way in every mode (light, Glass and Bold).
-// Order is curated: the first three are featured on Home and at the top of /projects.
+// Order is curated. Projects with `featured` lead /projects (a sideways-scrolling row, so any
+// number works); those with `home` are the three on the home page, in this order.
 //
 // title            short display name (also the #anchor slug)
 // tag              one area: "Models" | "Systems" | "Tools" (the filter chips)
@@ -7,7 +8,8 @@
 // description      one sentence for cards
 // longDescription  a short paragraph or two, written for the website (HTML allowed, sanitised)
 // techStack        at most four tools
-// featured         optional, for the three featured cards: { cta, paper } (paper = publication title)
+// featured         optional, for the featured cards on /projects: { cta, paper } (paper = publication title)
+// home             optional, true for the three projects shown on the home page
 export const projects = [
   {
     title: "Multi-agent knowledge assistant",
@@ -19,7 +21,22 @@ export const projects = [
     techStack: ["LangChain", "Gemini", "FAISS", "RAG"],
     link: "https://github.com/Rupesh4604/Intelligent-Multi-Agent-Knowledge-Assistant",
     image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/agent.png",
+    home: true,
     featured: { cta: "View on GitHub" },
+  },
+  {
+    title: "ProdHub",
+    tag: "Systems",
+    stack: "Web app, Chrome extension",
+    description: "Goals, projects, tasks and habits in one place, in the browser and in a Chrome side panel, with an AI planner that turns a goal into a plan.",
+    longDescription:
+      "<p>ProdHub brings goals, projects, tasks, habits and a single schedule into one place. An AI goal planner turns a high-level goal into projects with their tasks, Plan My Day builds a prioritised day from overdue work, high-priority tasks and calendar events, and a weekly review sums up completed tasks and habit consistency.</p>"
+      + "<p>It runs as a web app and as a Chrome extension that opens in the browser's side panel, so today's tasks and habits stay one click away while you work. Both sign in with Google and sync in real time; calendar access is read-only, and each person's data stays private to them. A guest demo lets anyone try it without signing up.</p>",
+    techStack: ["React", "Firebase", "Firestore", "Chrome extension"],
+    link: "https://github.com/Rupesh4604/ProdHub",
+    site: "https://prodhub.rupeshmediboyina.dev/",
+    home: true,
+    featured: { cta: "Visit website" },
   },
   {
     title: "CNN and ViT for hyperspectral imagery",
@@ -28,7 +45,8 @@ export const projects = [
     description: "A hybrid convolution and transformer model that maps land cover from hyperspectral images with very few labels.",
     longDescription:
       "<p>Hyperspectral sensors record hundreds of narrow bands for every pixel, but labelled training data is scarce. This work compares 3D-CNNs, graph networks, CNNs and vision transformers on that problem, then pairs a Spectralformer backbone with SSRN-style spectral-spatial preprocessing.</p>"
-      + "<p>Trained on only 10% of the labels, the model reaches 99.80% accuracy on Indian Pines and 97.54% on Pavia University. The work is published in Springer LNCS (PReMI).</p>",
+      + "<p>Trained on only 10% of the labels, the model reaches 99.80% accuracy on Indian Pines and 97.54% on Pavia University. The work is published in Springer LNCS (PReMI).</p>"
+      + "<p>On Indian Pines, the training pixels were drawn at random across the scene, so training and test pixels can be neighbours.</p>",
     techStack: ["PyTorch", "Vision Transformer", "Hyperspectral"],
     link: "https://link.springer.com/chapter/10.1007/978-3-032-18477-1_34",
     image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/arch.jpg",
@@ -52,19 +70,8 @@ export const projects = [
     link: "https://github.com/Rupesh4604/rs-dl-architect",
     site: "https://blog.rupeshmediboyina.dev/rs-dl-architect/",
     image: "https://raw.githubusercontent.com/Rupesh4604/rs-dl-architect/main/images/rl-ds.png",
+    home: true,
     featured: { cta: "Visit website" },
-  },
-  {
-    title: "ProdHub productivity app",
-    tag: "Systems",
-    stack: "Full stack, Gemini",
-    description: "Projects, tasks, habits and calendar in one app, with Gemini turning goals into steps.",
-    longDescription:
-      "<p>A serverless React and Firebase app for managing projects, tasks, habits and a calendar in one place. Gemini breaks a goal into concrete tasks, and Google Calendar shows them in your schedule through client-side OAuth.</p>"
-      + "<p>Firestore security rules keep each person's data private.</p>",
-    techStack: ["React", "Firebase", "Gemini API"],
-    link: "https://github.com/Rupesh4604/ProdHub",
-    image: "https://raw.githubusercontent.com/Rupesh4604/ProdHub/main/images/dashboard_2.png",
   },
   {
     title: "Quantum CNN for slum classification",
@@ -205,3 +212,4 @@ export const projects = [
 
 export const projectTags = ["Models", "Systems", "Tools"];
 export const featuredProjects = projects.filter((p) => p.featured);
+export const homeProjects = projects.filter((p) => p.home);

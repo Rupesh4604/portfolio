@@ -14,6 +14,7 @@ function todayIso() {
 async function main() {
   const lastmod = todayIso();
   const urls = routes
+    .filter((r) => !r.noindex)
     .map((r) => {
       const loc = SITE.origin + (r.path === '/' ? '/' : r.path);
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority.toFixed(1)}</priority>\n  </url>`;

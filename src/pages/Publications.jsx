@@ -131,14 +131,16 @@ function Authors({ text }) {
 function Publication({ p }) {
   const shown = { title: p.title, venue: p.venue, abstract: p.abstract };
   const id = bibKey(p);
+  const bib = hasCitableAuthors(p) ? toBibtex(p) : "";
   const [open, setOpen] = useState(false);
+  const [bibOpen, setBibOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(toBibtex(p));
+      await navigator.clipboard.writeText(bib);
       setCopied(true);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 1600);
@@ -169,16 +171,20 @@ function Publication({ p }) {
             <span className="chev" aria-hidden="true" />
           </button>
         )}
-        {p.doi && <SiteLink to={p.doi} className="lk">DOI ↗</SiteLink>}
-        {p.link && p.link !== p.doi && <SiteLink to={p.link} className="lk">Paper ↗</SiteLink>}
+        {/* One link: the DOI (permanent) resolves to the same publisher page as `link`. */}
+        {(p.doi || p.link) && <SiteLink to={p.doi || p.link} className="lk">Paper ↗</SiteLink>}
         {p.pdf && <SiteLink to={p.pdf} className="lk">PDF</SiteLink>}
-        {hasCitableAuthors(p) && (
-          <>
-            <button type="button" className="lk" onClick={copy}>
-              {copied ? "Copied" : "Copy BibTeX"}
-            </button>
-            <span className="sr-only" role="status" aria-live="polite">{copied ? "BibTeX copied" : ""}</span>
-          </>
+        {bib && (
+          <button
+            type="button"
+            className="lk"
+            aria-expanded={bibOpen}
+            aria-controls={`${id}-bib`}
+            onClick={() => setBibOpen((o) => !o)}
+          >
+            {bibOpen ? "Hide BibTeX" : "BibTeX"}
+            <span className="chev" aria-hidden="true" />
+          </button>
         )}
       </div>
       {hasMore && (
@@ -189,6 +195,29 @@ function Publication({ p }) {
               {p.notes && (
                 <p className="m-0 mt-3" dangerouslySetInnerHTML={{ __html: clean(p.notes) }} />
               )}
+            </div>
+          </div>
+        </div>
+      )}
+      {bib && (
+        <div id={`${id}-bib`} className={`disc ${bibOpen ? "is-open" : ""}`} inert={!bibOpen ? true : undefined}>
+          <div>
+            <div className="relative mt-3 max-w-[760px] rounded-xl border border-ln bg-sf">
+              <button
+                type="button"
+                onClick={copy}
+                className="absolute right-2.5 top-2.5 cursor-pointer rounded-lg border border-ln bg-bg px-3 py-1.5 text-[13px] text-ink transition-colors hover:border-ac hover:text-ac"
+              >
+                {copied ? "Copied" : "Copy"}
+              </button>
+              <span className="sr-only" role="status" aria-live="polite">{copied ? "BibTeX copied" : ""}</span>
+              <pre
+                tabIndex={0}
+                aria-label={`BibTeX for ${p.title}`}
+                className="m-0 whitespace-pre-wrap break-words p-4 pr-20 font-mono text-[12.5px] leading-[1.6] text-i2"
+              >
+                <code>{bib}</code>
+              </pre>
             </div>
           </div>
         </div>

@@ -39,15 +39,24 @@ export function bibKey(p) {
   return `${first}${p.year}${word}`.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+// Fields in BibTeX order. `p.bib` (publicationsData) gives the clean venue name and the
+// volume/number/pages/series/publisher; without it the display `venue` is used.
 export function toBibtex(p) {
   const { type, venueField } = kind(p.status);
+  const b = p.bib || {};
   const fields = [
     ["title", `{${p.title}}`],
     ["author", bibAuthors(p.authors)],
-    [venueField, p.venue],
+    [venueField, b[venueField] || p.venue],
+    ["series", b.series],
+    ["volume", b.volume],
+    ["number", b.number],
+    ["pages", b.pages],
     ["year", p.year],
+    ["publisher", b.publisher],
     ["doi", (p.doi || "").replace(/^https?:\/\/(dx\.)?doi\.org\//, "")],
     ["url", p.link || p.doi],
   ].filter(([, v]) => v);
-  return `@${type}{${bibKey(p)},\n${fields.map(([k, v]) => `  ${k} = {${v}}`).join(",\n")}\n}`;
+  const w = Math.max(...fields.map(([k]) => k.length));
+  return `@${type}{${bibKey(p)},\n${fields.map(([k, v]) => `  ${k.padEnd(w)} = {${v}}`).join(",\n")}\n}`;
 }

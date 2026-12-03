@@ -15,6 +15,7 @@ import Projects from "./pages/Projects.jsx";
 import Experience from "./pages/Experience.jsx";
 import Publications from "./pages/Publications.jsx";
 import Beyond from "./pages/Beyond.jsx";
+import BlogPost from "./pages/BlogPost.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Contact from "./pages/Contact.jsx";
 
@@ -77,6 +78,7 @@ export function Shell() {
           <Route path="/career" element={<Experience />} />
           <Route path="/research" element={<Publications />} />
           <Route path="/blog" element={<Beyond />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

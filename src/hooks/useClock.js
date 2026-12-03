@@ -4,10 +4,10 @@ const fmt = (tz) =>
   new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
 
 // Live HH:MM in the given time zone, refreshed every 30s.
-// Starts as "--:--" so the build-time render (prerendered HTML) never freezes a stale time;
-// the real time appears as soon as the page runs in the browser.
+// Returns null until the page runs in the browser, so the prerendered HTML never shows a frozen
+// or placeholder time; callers render "City · IST" until then and add the time once it exists.
 export default function useClock(timeZone) {
-  const [time, setTime] = useState("--:--");
+  const [time, setTime] = useState(null);
   useEffect(() => {
     setTime(fmt(timeZone));
     const id = setInterval(() => setTime(fmt(timeZone)), 30000);

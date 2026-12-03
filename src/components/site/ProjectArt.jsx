@@ -311,8 +311,201 @@ function ArchTasks() {
   );
 }
 
+/* ── ProdHub: wireframes of the live app's screens (drawn, so no account data is shown) ── */
+
+// App window with rounded corners; `side` draws the sidebar.
+function HubWindow({ side, children }) {
+  return (
+    <>
+      <rect x="18" y="16" width="364" height="194" rx="12" className="fill-sf stroke-ln" strokeWidth="1.2" />
+      {side && (
+        <>
+          <path d="M30 16 H104 V210 H30 A12 12 0 0 1 18 198 V28 A12 12 0 0 1 30 16 Z" className="fill-ac/10" />
+          <line x1="104" y1="16" x2="104" y2="210" className="stroke-ln" strokeWidth="1.2" />
+          <rect x="28" y="28" width="11" height="11" rx="3" className="fill-ac" />
+          <text x="44" y="37.5" className="fill-ink text-[10.5px] font-medium">ProdHub</text>
+          <rect x="24" y="51" width="74" height="15" rx="5" className="fill-ac/20" />
+          {[44, 50, 46, 38, 42].map((w, i) => (
+            <g key={i} transform={`translate(30 ${55 + i * 18})`}>
+              <rect width="7" height="7" rx="2" className={i === 0 ? "fill-ac" : "fill-mu/45"} />
+              <rect x="13" y="1.5" width={w} height="4" rx="2" className={i === 0 ? "fill-ac" : "fill-mu/40"} />
+            </g>
+          ))}
+          <rect x="30" y="152" width="26" height="3" rx="1.5" className="fill-mu/30" />
+          {[48, 40, 44].map((w, i) => (
+            <rect key={i} x={i ? 40 : 30} y={163 + i * 13} width={w} height="4" rx="2" className={i ? "fill-mu/30" : "fill-ac/60"} />
+          ))}
+        </>
+      )}
+      {children}
+    </>
+  );
+}
+
+const Check = ({ x, y, done }) =>
+  done ? (
+    <g>
+      <circle cx={x} cy={y} r="4.5" className="fill-ac" />
+      <path d={`M${x - 2.2} ${y}l1.6 1.6 2.8-3.2`} fill="none" className="stroke-bg" strokeWidth="1.4" strokeLinecap="round" />
+    </g>
+  ) : (
+    <circle cx={x} cy={y} r="4.5" fill="none" className="stroke-ac/60" strokeWidth="1.2" />
+  );
+
+function HubDashboard() {
+  const progress = [0.8, 0.4, 0.31, 0.62];
+  return (
+    <Frame label="ProdHub dashboard: daily reminder, upcoming deadlines and progress for each project">
+      <HubWindow side>
+        <text x="116" y="40" className={TI}>Dashboard</text>
+        <rect x="298" y="28" width="72" height="18" rx="9" className="fill-ac" />
+        <text x="334" y="40.5" textAnchor="middle" className="fill-bg text-[9.5px] font-medium">Plan my day</text>
+        <rect x="116" y="54" width="254" height="24" rx="6" className="fill-ac/12 stroke-ac/40" strokeWidth="1" />
+        <circle cx="129" cy="66" r="5" fill="none" className="stroke-ac" strokeWidth="1.2" />
+        <path d="M129 63.5V66l1.8 1.2" fill="none" className="stroke-ac" strokeWidth="1.1" strokeLinecap="round" />
+        <rect x="141" y="61" width="74" height="4" rx="2" className="fill-ac/70" />
+        <rect x="141" y="69" width="150" height="3" rx="1.5" className="fill-mu/35" />
+        <rect x="116" y="86" width="120" height="114" rx="8" className="fill-ac/5 stroke-ln" strokeWidth="1" />
+        <text x="126" y="101" className="fill-ink text-[10px] font-medium">Upcoming</text>
+        {[66, 52, 60, 44].map((w, i) => (
+          <g key={i}>
+            <Check x={131} y={117 + i * 21} />
+            <rect x="141" y={115 + i * 21} width={w} height="4" rx="2" className="fill-mu/40" />
+            <rect x="211" y={113 + i * 21} width="18" height="8" rx="3" className="fill-ac/20" />
+          </g>
+        ))}
+        <rect x="244" y="86" width="126" height="114" rx="8" className="fill-ac/5 stroke-ln" strokeWidth="1" />
+        <text x="254" y="101" className="fill-ink text-[10px] font-medium">Projects</text>
+        {progress.map((v, i) => (
+          <g key={i} transform={`translate(254 ${112 + i * 21})`}>
+            <rect width={[44, 56, 36, 48][i]} height="4" rx="2" className="fill-mu/40" />
+            <rect y="8" width="106" height="5" rx="2.5" className="fill-ac/12" />
+            <rect y="8" width={106 * v} height="5" rx="2.5" className={i === 0 ? "fill-ac" : "fill-ac/55"} />
+          </g>
+        ))}
+      </HubWindow>
+      <text x="18" y="228" className={T}>Dashboard</text>
+    </Frame>
+  );
+}
+
+function HubTasks() {
+  const rows = [
+    [150, true],
+    [118],
+    [168],
+    [104],
+  ];
+  return (
+    <Frame label="ProdHub task list with search, project, priority and sort filters">
+      <HubWindow>
+        <text x="34" y="42" className={TI}>All tasks</text>
+        <rect x="248" y="29" width="120" height="20" rx="6" className="fill-ac/10" />
+        <rect x="251" y="32" width="32" height="14" rx="4" className="fill-ac" />
+        <text x="267" y="42" textAnchor="middle" className="fill-bg text-[9px] font-medium">All</text>
+        <text x="306" y="42" textAnchor="middle" className="fill-mu text-[9px]">Active</text>
+        <text x="347" y="42" textAnchor="middle" className="fill-mu text-[9px]">Done</text>
+        <rect x="34" y="57" width="334" height="20" rx="6" fill="none" className="stroke-ln" strokeWidth="1.2" />
+        <circle cx="46" cy="66.5" r="3.6" fill="none" className="stroke-mu" strokeWidth="1.2" />
+        <path d="M48.7 69.2l2.6 2.6" className="stroke-mu" strokeWidth="1.2" strokeLinecap="round" />
+        <rect x="57" y="65" width="64" height="4" rx="2" className="fill-mu/30" />
+        {[["Project", 34, 74], ["Priority", 114, 66], ["Sort", 186, 56]].map(([label, x, w]) => (
+          <g key={label} transform={`translate(${x} 84)`}>
+            <rect width={w} height="18" rx="6" fill="none" className="stroke-ln" strokeWidth="1.2" />
+            <text x="8" y="12.5" className="fill-mu text-[9px]">{label}</text>
+            <path d={`M${w - 13} 7.5l3 3 3-3`} fill="none" className="stroke-mu" strokeWidth="1.1" strokeLinecap="round" />
+          </g>
+        ))}
+        {rows.map(([w, done], i) => (
+          <g key={i} transform={`translate(34 ${111 + i * 23})`}>
+            <rect width="334" height="19" rx="6" className="fill-ac/5 stroke-ln" strokeWidth="1" />
+            <Check x={12} y={9.5} done={done} />
+            <rect x="24" y="4.5" width={w} height="4" rx="2" className={done ? "fill-mu/30" : "fill-ink/40"} />
+            <circle cx="26" cy="13.5" r="1.8" className={i === 1 ? "fill-ac/40" : "fill-ac"} />
+            <rect x="31" y="12" width="42" height="3" rx="1.5" className="fill-mu/30" />
+            {[0, 1, 2].map((k) => (
+              <rect key={k} x={300 + k * 11} y="6.5" width="6" height="6" rx="1.5" className="fill-mu/30" />
+            ))}
+          </g>
+        ))}
+      </HubWindow>
+      <text x="18" y="228" className={T}>Tasks with search and filters</text>
+    </Frame>
+  );
+}
+
+function HubPlanner() {
+  const projects = [18, 82, 146];
+  return (
+    <Frame label="The AI goal planner turns one goal into projects, each with its own tasks">
+      <rect x="18" y="40" width="152" height="104" rx="12" className="fill-sf stroke-ln" strokeWidth="1.2" />
+      <path d="M33 54l1.6 3.6 3.6 1.6-3.6 1.6L33 64.4l-1.6-3.6-3.6-1.6 3.6-1.6z" className="fill-ac" />
+      <text x="44" y="63" className={TI}>Goal planner</text>
+      <rect x="30" y="74" width="128" height="30" rx="6" fill="none" className="stroke-ln" strokeWidth="1.2" />
+      <text x="38" y="93" className="fill-i2 text-[10.5px]">Land an ML role</text>
+      <rect x="82" y="114" width="76" height="18" rx="9" className="fill-ac" />
+      <text x="120" y="126.5" textAnchor="middle" className="fill-bg text-[9.5px] font-medium">Generate plan</text>
+      <Wire d="M170 92 H192" />
+      <Node x={192} y={75} w={70} label="Goal" strong />
+      {projects.map((y) => (
+        <Wire key={y} d={`M262 92 C276 92 276 ${y + 23} 290 ${y + 23}`} />
+      ))}
+      {projects.map((y, n) => (
+        <g key={y} transform={`translate(290 ${y})`}>
+          <rect width="94" height="48" rx="8" className="fill-sf stroke-ac/50" strokeWidth="1.2" />
+          <text x="10" y="15" className="fill-ink text-[10px] font-medium">{`Project ${n + 1}`}</text>
+          {[52, 40].map((w, k) => (
+            <g key={k} transform={`translate(10 ${24 + k * 12})`}>
+              <circle cx="3" cy="2" r="2.6" fill="none" className="stroke-ac/60" strokeWidth="1" />
+              <rect x="10" y="0" width={w} height="4" rx="2" className="fill-mu/40" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <text x="18" y="228" className={T}>Goal → projects → tasks</text>
+    </Frame>
+  );
+}
+
+function HubExtension() {
+  const streak = [1, 1, 1, 0, 1, 1, 0];
+  return (
+    <Frame label="ProdHub open in Chrome's side panel next to a web page, with today's tasks and a habit streak">
+      <rect x="18" y="16" width="364" height="194" rx="12" className="fill-sf stroke-ln" strokeWidth="1.2" />
+      <path d="M18 28a12 12 0 0 1 12-12h340a12 12 0 0 1 12 12v12H18z" className="fill-ac/10" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={32 + i * 12} cy="28" r="3.5" className="fill-mu/40" />
+      ))}
+      <rect x="76" y="22" width="190" height="12" rx="6" className="fill-ac/10 stroke-ln" strokeWidth="1" />
+      <rect x="356" y="22" width="12" height="12" rx="3" className="fill-ac" />
+      <rect x="34" y="56" width="120" height="8" rx="4" className="fill-mu/35" />
+      {[180, 166, 174, 120].map((w, i) => (
+        <rect key={i} x="34" y={74 + i * 10} width={w} height="4" rx="2" className="fill-mu/25" />
+      ))}
+      <rect x="34" y="122" width="186" height="72" rx="6" className="fill-ac/10" />
+      <path d="M248 40 H382 V198 A12 12 0 0 1 370 210 H248 Z" className="fill-ac/10" />
+      <line x1="248" y1="40" x2="248" y2="210" className="stroke-ac/40" strokeWidth="1.2" />
+      <rect x="258" y="51" width="10" height="10" rx="2.5" className="fill-ac" />
+      <text x="273" y="60" className="fill-ink text-[10.5px] font-medium">ProdHub</text>
+      <text x="258" y="80" className="fill-mu text-[9px]">Today</text>
+      {[76, 60, 68].map((w, i) => (
+        <g key={i}>
+          <Check x={263} y={93 + i * 18} done={i === 0} />
+          <rect x="273" y={91 + i * 18} width={w} height="4" rx="2" className={i === 0 ? "fill-mu/30" : "fill-mu/45"} />
+        </g>
+      ))}
+      <text x="258" y="160" className="fill-mu text-[9px]">Habit streak</text>
+      {streak.map((on, i) => (
+        <rect key={i} x={258 + i * 15} y="168" width="11" height="11" rx="2.5" className={on ? "fill-ac" : "fill-ac/20"} />
+      ))}
+      <text x="18" y="228" className={T}>Chrome side panel</text>
+    </Frame>
+  );
+}
+
 const PROJECT_ART = {
   "Multi-agent knowledge assistant": [AgentTriage, AgentRetrieval, AgentGuardrail],
+  ProdHub: [HubDashboard, HubTasks, HubPlanner, HubExtension],
   "CNN and ViT for hyperspectral imagery": [HsiCube, HsiModel, HsiMap],
   "rs-dl-architect": [ArchPrompt, ArchBench, ArchTasks],
 };

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { clean } from "../lib/sanitize";
@@ -8,8 +8,9 @@ import Page from "../components/site/Page.jsx";
 import PageHeader from "../components/site/PageHeader.jsx";
 import ChipGroup from "../components/site/ChipGroup.jsx";
 import SiteLink from "../components/site/SiteLink.jsx";
-import { SearchIcon } from "../components/site/Icons.jsx";
+import { SearchIcon, ArrowRight } from "../components/site/Icons.jsx";
 import { ArtCarousel } from "../components/site/ProjectArt.jsx";
+import ScrollCue from "../components/site/ScrollCue.jsx";
 import { publications } from "../data/publicationsData";
 import { routeMeta } from "../lib/seo";
 
@@ -61,7 +62,7 @@ function Meta() {
               name: project.title,
               description: project.description,
               url: project.link || undefined,
-              image: project.image || undefined,
+              image: project.image ? new URL(project.image, "https://rupeshmediboyina.dev").href : undefined,
               keywords: [project.tag, ...(project.techStack ?? [])].filter(Boolean).join(", "),
               author: { "@type": "Person", name: "M Rupesh Kumar Yadav" },
             },
@@ -86,7 +87,7 @@ const featured = featuredProjects.map((p) => {
 // The whole card is clickable through a stretched title link; the illustration's dot buttons sit above it.
 function FeaturedCard({ p }) {
   return (
-    <div className="cd cd-lift group relative w-[276px] p-2.5 text-ink md:w-auto">
+    <div className="cd cd-lift group relative w-[276px] p-2.5 text-ink md:w-[calc((100%-2.5rem)/3.2)]">
       <ArtCarousel title={p.key} className="relative z-10 h-[170px] md:h-[220px]" />
       <div className="px-2.5 pb-3 pt-[18px]">
         <span className="tag">{p.tag}</span>
@@ -107,6 +108,45 @@ function FeaturedCard({ p }) {
         )}
       </div>
     </div>
+  );
+}
+
+// Featured cards in one sideways-scrolling row on every screen size, so more can be added
+// without changing the layout. On wider screens, arrow buttons scroll one card at a time
+// (the scrollbar is hidden); the row itself is focusable for arrow-key scrolling.
+function FeaturedRow() {
+  const row = useRef(null);
+  const step = (dir) => {
+    const el = row.current;
+    const card = el?.firstElementChild;
+    if (!el || !card) return;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * (card.getBoundingClientRect().width + gap), behavior: reduce ? "auto" : "smooth" });
+  };
+  const btn =
+    "grid h-10 w-10 place-items-center rounded-full border border-ln text-ink transition-colors hover:border-ac hover:text-ac";
+  return (
+    <section aria-labelledby="featured" className="mt-[clamp(48px,6vw,88px)]">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 id="featured" className="m-0 text-sm font-normal text-mu">Featured</h2>
+        {featured.length > 3 && (
+          <div className="hidden gap-2 md:flex">
+            <button type="button" className={btn} onClick={() => step(-1)} aria-label="Previous featured projects">
+              <ArrowRight className="rotate-180" aria-hidden="true" />
+            </button>
+            <button type="button" className={btn} onClick={() => step(1)} aria-label="Next featured projects">
+              <ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+      <div ref={row} id="featured-row" tabIndex={0} role="region" aria-label="Featured projects" className="snap-row md:gap-5">
+        {featured.map((p) => (
+          <FeaturedCard key={p.key} p={p} />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -208,14 +248,10 @@ export default function Projects() {
         aside={<div className="text-[15px] text-mu">{projects.length} projects</div>}
       />
 
-      <section aria-labelledby="featured" className="mt-[clamp(48px,6vw,88px)]">
-        <h2 id="featured" className="m-0 mb-4 text-sm font-normal text-mu">Featured</h2>
-        <div className="snap-row md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:p-0">
-          {featured.map((p) => (
-            <FeaturedCard key={p.key} p={p} />
-          ))}
-        </div>
-      </section>
+      <FeaturedRow />
+
+      {/* Like Home: a "Scroll" hint while the full list is below the first screen. */}
+      <ScrollCue target="all" avoid="featured-row" targetName="all projects" overlap />
 
       <section aria-labelledby="all" className="mt-[clamp(72px,9vw,128px)]">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">

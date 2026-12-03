@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { posts } from "../data/postsData";
 import { beyondLinks } from "../data/beyondData";
-import { articles, feedUrl, fmtDate, tagLabel } from "../lib/derived";
+import { articles, postWhen, tagLabel } from "../lib/derived";
 import Page from "../components/site/Page.jsx";
 import PageHeader from "../components/site/PageHeader.jsx";
 import ChipGroup from "../components/site/ChipGroup.jsx";
@@ -31,7 +31,6 @@ function Meta() {
       <meta property="og:url" content="https://rupeshmediboyina.dev/blog" />
       <meta name="twitter:title" content={META.title} />
       <meta name="twitter:description" content={META.description} />
-      <link rel="alternate" type="application/atom+xml" title="Rupesh's Blog" href={feedUrl} />
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
@@ -43,14 +42,6 @@ function Meta() {
         })}
       </script>
     </Helmet>
-  );
-}
-
-function RssIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <path d="M5 19a1 1 0 1 0 0-.01M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
-    </svg>
   );
 }
 
@@ -71,12 +62,6 @@ export default function Beyond() {
       <PageHeader
         title="Blog"
         lead="In-depth notes, research reviews and tutorials on geospatial AI, remote sensing and vision-language models."
-        aside={
-          <SiteLink to={feedUrl} className="inline-flex min-h-11 items-center gap-2 text-[15px] text-ac hover:text-ac-hover">
-            <RssIcon />
-            Subscribe via RSS
-          </SiteLink>
-        }
       />
 
       {featured && (
@@ -85,16 +70,14 @@ export default function Beyond() {
           className="cd group mt-[clamp(48px,6vw,88px)] grid items-center gap-[clamp(24px,4vw,56px)] p-3.5 text-ink transition-colors hover:border-ac md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
         >
           <div className="p-[clamp(12px,2vw,28px)]">
-            <div className="text-sm text-mu">Latest</div>
+            <div className="text-sm text-mu">{featured.draft ? "Coming soon" : "Latest"}</div>
             <h2 className="display m-0 mt-3.5 text-[clamp(30px,3.4vw,44px)] leading-[1.15] transition-colors group-hover:text-ac">
               {featured.title}
             </h2>
             <p className="m-0 mt-4 text-[17px] leading-[1.6] text-i2">{featured.summary}</p>
             <div className="mt-[22px] flex flex-wrap items-center gap-2">
               <span className="tag">{tagLabel(featured.tags[0])}</span>
-              <span className="text-sm text-mu">
-                {fmtDate(featured.date)}
-              </span>
+              {!featured.draft && <span className="text-sm text-mu">{postWhen(featured)}</span>}
             </div>
           </div>
           <div
@@ -120,7 +103,7 @@ export default function Beyond() {
                 to={p.url}
                 className="row-indent grid grid-cols-[minmax(0,1fr)_24px] items-baseline gap-6 py-7 text-ink md:grid-cols-[120px_minmax(0,1fr)_28px]"
               >
-                <span className="hidden text-sm text-mu md:block">{fmtDate(p.date)}</span>
+                <span className="hidden text-sm text-mu md:block">{postWhen(p)}</span>
                 <span className="min-w-0">
                   <span className="row-title display block text-[clamp(22px,2.2vw,28px)] leading-[1.2]">{p.title}</span>
                   <span className="mt-3 flex flex-wrap items-center gap-2">
@@ -128,11 +111,11 @@ export default function Beyond() {
                       <span key={t} className={i === 0 ? "tag" : "tag-line"}>{tagLabel(t)}</span>
                     ))}
                     <span className="text-sm text-mu md:hidden">
-                      {fmtDate(p.date)}
+                      {postWhen(p)}
                     </span>
                   </span>
                 </span>
-                <span className="row-arrow justify-self-end text-mu" aria-hidden="true">↗</span>
+                <span className="row-arrow justify-self-end text-mu" aria-hidden="true">→</span>
               </SiteLink>
             </li>
           ))}

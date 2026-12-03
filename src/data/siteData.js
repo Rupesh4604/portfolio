@@ -24,6 +24,5 @@ export const links = {
   scholar: "https://scholar.google.com/citations?user=3uXHnsAAAAAJ&hl=en",
   linkedin: "https://www.linkedin.com/in/mediboyina-rupesh-kumar-yadav-8b7a14205/",
   orcid: "https://orcid.org/0000-0001-7148-0660",
-  blog: "https://rupesh4604.github.io/",
   email: `mailto:${site.email}`,
 };

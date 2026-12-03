@@ -48,14 +48,14 @@ export const credentials = [
   ...[...new Set(publications.map((p) => venueShort(p.venue)))],
 ].filter(Boolean);
 
-export const blog = beyondLinks.find((l) => l.category === "Writing");
-
 // Posts worth surfacing: everything except housekeeping ("meta") posts. Newest first.
 export const articles = posts.filter((p) => !p.tags.includes("meta"));
-export const feedUrl = "https://rupesh4604.github.io/feed.xml";
 
 export const fmtDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+// What a post list shows in place of the date: "Coming soon" for drafts.
+export const postWhen = (p) => (p.draft ? "Coming soon" : fmtDate(p.date));
 
 // "machine-learning" -> "Machine learning"
 export const tagLabel = (t = "") =>

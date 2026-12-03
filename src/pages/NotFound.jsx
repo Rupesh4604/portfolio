@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <Page className="page-enter">
       <Helmet>
-        <title>404 — Not Found | M Rupesh Kumar Yadav</title>
+        <title>Page not found | Rupesh Mediboyina</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <section className="flex min-h-[60vh] flex-col justify-center pt-[clamp(48px,8vw,120px)]">

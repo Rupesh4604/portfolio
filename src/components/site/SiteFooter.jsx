@@ -5,7 +5,6 @@ import { GithubIcon, ScholarIcon, LinkedinIcon, MailIcon } from "./Icons.jsx";
 import useVariant from "../../hooks/useVariant.js";
 import useClock from "../../hooks/useClock.js";
 import { site, nav, links } from "../../data/siteData.js";
-import { feedUrl } from "../../lib/derived.js";
 
 const year = new Date().getFullYear();
 const siteLinks = nav.filter((n) => n.label !== "Contact");
@@ -20,7 +19,7 @@ function Clock() {
   const time = useClock(site.timeZone);
   return (
     <span>
-      {site.city} · <time suppressHydrationWarning>{time}</time> IST
+      {site.city} · {time && <><time>{time}</time> </>}IST
     </span>
   );
 }
@@ -194,7 +193,6 @@ function FooterCSlim() {
     { to: links.github, label: "GitHub" },
     { to: links.scholar, label: "Scholar" },
     { to: links.linkedin, label: "LinkedIn" },
-    { to: feedUrl, label: "RSS" },
   ];
   return (
     <footer className="relative mt-[clamp(96px,11vw,160px)] border-t border-ln">

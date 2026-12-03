@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { featuredProjects } from "../data/projectsData";
+import { homeProjects } from "../data/projectsData";
 import { publications } from "../data/publicationsData";
 import { site, links } from "../data/siteData";
 import { home } from "../data/homeData";
@@ -10,7 +10,7 @@ import {
   currentRole,
   credentials,
   articles,
-  fmtDate,
+  postWhen,
   paperCollections,
   venueShort,
 } from "../lib/derived";
@@ -27,9 +27,9 @@ import ScrollCue from "../components/site/ScrollCue.jsx";
 import { glass } from "../data/glassCopy";
 import { routeMeta } from "../lib/seo";
 
-// The three featured projects lead Home in every mode (same titles and text everywhere).
-const selected = featuredProjects.map((p) => {
-  const paper = p.featured.paper && publications.find((x) => x.title === p.featured.paper);
+// The three `home` projects lead Home in every mode (same titles and text everywhere).
+const selected = homeProjects.map((p) => {
+  const paper = p.featured?.paper && publications.find((x) => x.title === p.featured.paper);
   return { ...p, href: `/projects#${slugify(p.title)}`, paper: paper ? paper.link || paper.doi : null };
 });
 
@@ -142,9 +142,11 @@ function HomeA() {
           <div className="min-w-0">
             {/* Phones and small tablets: a small round photo beside the badge keeps the headline on the first screen. */}
             <div className="flex items-center gap-4">
+              {/* Decorative here: the desktop portrait below carries the alt text, so the page exposes one portrait. */}
               <img
                 src="/profile.jpg"
-                alt={`Portrait of ${site.name}`}
+                alt=""
+                aria-hidden="true"
                 width="96"
                 height="96"
                 className="h-24 w-24 flex-none rounded-full border-[3px] border-white bg-white object-cover object-[50%_12%] shadow-[0_10px_24px_rgba(28,41,32,.14)] md:hidden"
@@ -172,11 +174,8 @@ function HomeA() {
               <br />
               and the systems that run them.
             </h1>
-            <p className="m-0 mt-[clamp(14px,2.6vh,24px)] text-[17px] font-medium text-ink">
-              Data scientist and AI engineer{" "}
-              <span className="font-normal text-mu">| Esri R&amp;D, GeoAI Division</span>
-            </p>
-            <p className="m-0 mt-1 max-w-[620px] text-base leading-[1.6] text-i2">
+            {/* The role is named once, in the badge above; this line says what the work is. */}
+            <p className="m-0 mt-[clamp(14px,2.6vh,24px)] max-w-[620px] text-[17px] leading-[1.6] text-i2">
               M.Tech from IIT Bombay. I work on multimodal AI, geospatial intelligence and foundation models.
             </p>
             <div className="mt-[clamp(16px,3vh,28px)] flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -234,7 +233,7 @@ function HomeA() {
         </ul>
       </section>
 
-      <ScrollCue target="work-a" avoid="focus-a" />
+      <ScrollCue target="work-a" avoid="focus-a" targetName="selected projects" />
 
       <section aria-labelledby="work-a" className="wrap max-w-[1240px] pt-[clamp(56px,7vw,88px)]">
         <div className="mb-6 flex items-center justify-between gap-4">
@@ -330,9 +329,9 @@ function HomeA() {
                 >
                   <span className="min-w-0">
                     <span className="row-title display block text-[18px] leading-[1.35] transition-colors group-hover:text-ac">{a.title}</span>
-                    <span className="mt-2 block text-[13px] text-mu">{fmtDate(a.date)}</span>
+                    <span className="mt-2 block text-[13px] text-mu">{postWhen(a)}</span>
                   </span>
-                  <span className="row-arrow flex-none text-lg text-mu xl:hidden" aria-hidden="true">↗</span>
+                  <span className="row-arrow flex-none text-lg text-mu xl:hidden" aria-hidden="true">→</span>
                 </SiteLink>
               </li>
             ))}
@@ -441,7 +440,7 @@ function HomeC() {
                   {articles[0].title}
                 </span>
                 <span className="mt-1 block text-sm text-mu">
-                  {fmtDate(articles[0].date)}
+                  {postWhen(articles[0])}
                 </span>
               </SiteLink>
               <Link to="/blog" className="whitespace-nowrap text-sm text-mu hover:text-ink">All posts →</Link>
@@ -611,8 +610,8 @@ function HomeD() {
               <span className="mt-2.5 block text-[15px] leading-[1.5] text-i2">{articles[0].summary}</span>
             )}
             <span className="mt-4 flex items-center justify-between text-sm text-mu">
-              {fmtDate(articles[0].date)}
-              <span aria-hidden="true" className="text-ac">↗</span>
+              {postWhen(articles[0])}
+              <span aria-hidden="true" className="text-ac">→</span>
             </span>
           </SiteLink>
           <ul className="m-0 mt-3 list-none p-0">
@@ -624,9 +623,9 @@ function HomeD() {
                 >
                   <span className="min-w-0">
                     <span className="block text-[18px] font-medium leading-[1.3] tracking-[-0.02em] group-hover:text-ac">{a.title}</span>
-                    <span className="mt-1 block text-[13px] text-mu">{fmtDate(a.date)}</span>
+                    <span className="mt-1 block text-[13px] text-mu">{postWhen(a)}</span>
                   </span>
-                  <span aria-hidden="true" className="text-mu">↗</span>
+                  <span aria-hidden="true" className="text-mu">→</span>
                 </SiteLink>
               </li>
             ))}
