@@ -61,6 +61,15 @@
 }
 
 @layer components {
+  /* Project card art (ProjectArt.jsx): one SVG file per mode; same media queries as tokens.css. */
+  .art-light { display: block; }
+  .art-glass, .art-bold, html.dark .art-light { display: none; }
+  @media (min-width: 600px), not all and (pointer: coarse) {
+    html.dark .art-glass { display: block; }
+  }
+  @media (max-width: 599.98px) and (pointer: coarse) {
+    html.dark .art-bold { display: block; }
+  }
   .wrap {
     max-width: var(--wrap);
     margin-inline: auto;
