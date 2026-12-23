@@ -68,7 +68,7 @@ export const projects = [
       + "</ul>",
     techStack: ["Python", "PyTorch", "Agent skill", "Remote sensing"],
     link: "https://github.com/Rupesh4604/rs-dl-architect",
-    site: "https://blog.rupeshmediboyina.dev/rs-dl-architect/",
+    site: "https://rupesh4604.github.io/rs-dl-architect/",
     image: "https://raw.githubusercontent.com/Rupesh4604/rs-dl-architect/main/images/rl-ds.png",
     home: true,
     featured: { cta: "Visit website" },
