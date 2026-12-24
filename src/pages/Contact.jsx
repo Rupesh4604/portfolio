@@ -90,7 +90,7 @@ function ContactForm() {
     const subject = encodeURIComponent(`Hello from ${v.name.trim()}`);
     const body = encodeURIComponent(`${v.msg.trim()}\n\n${v.name.trim()} <${v.email.trim()}>`);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setOk("Your email app should open with this message. Nothing is sent until you press send there.");
+    setOk(contact.formDone);
   };
 
   const field = (k, label, props, tag = "input") => {
@@ -116,7 +116,8 @@ function ContactForm() {
 
   return (
     <form noValidate onSubmit={submit} className="cd p-[clamp(24px,3vw,40px)]" aria-labelledby="cf-title">
-      <h2 id="cf-title" className="m-0 mb-6 text-[22px] font-medium tracking-[-0.015em]">Or send a message</h2>
+      <h2 id="cf-title" className="m-0 text-[22px] font-medium tracking-[-0.015em]">{contact.formTitle}</h2>
+      <p className="m-0 mb-6 mt-2 text-sm leading-[1.55] text-i2">{contact.formNote}</p>
       {field("name", "Name", { autoComplete: "name", placeholder: "Ada Lovelace" })}
       {field("email", "Email", { type: "email", autoComplete: "email", placeholder: "ada@company.com" })}
       {field("msg", "Message", { rows: 6, placeholder: "What are you working on?", style: { resize: "vertical" } }, "textarea")}
@@ -124,7 +125,7 @@ function ContactForm() {
         type="submit"
         className="mt-2 h-[52px] w-full cursor-pointer rounded-btn border-0 bg-ink text-base font-medium text-bg transition hover:-translate-y-px hover:opacity-90"
       >
-        Send message
+        {contact.formButton}
       </button>
       <div className="mt-3.5 min-h-5 text-sm text-ac" role="status" aria-live="polite">{ok}</div>
     </form>
@@ -143,7 +144,7 @@ export default function Contact() {
       <Meta />
       <div className="grid items-start gap-[clamp(40px,7vw,112px)] pt-[clamp(28px,4vw,64px)] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
         <div>
-          <h1 className="h1-page">Say hello</h1>
+          <h1 className="h1-page">{contact.title}</h1>
           <p className="m-0 mt-[22px] max-w-[520px] text-[clamp(16px,1.5vw,19px)] leading-[1.6] text-i2">{contact.lead}</p>
           <CopyEmail />
           <div className="mt-[18px] flex items-center gap-2.5 text-[15px] text-i2">
@@ -151,7 +152,7 @@ export default function Contact() {
             {contact.status}
           </div>
 
-          <h2 className="m-0 mb-4 mt-12 text-sm font-normal text-mu">Good reasons to write</h2>
+          <h2 className="m-0 mb-4 mt-12 text-sm font-normal text-mu">{contact.reasonsTitle}</h2>
           <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">
             {contact.reasons.map((r) => (
               <li key={r.title} className="cd flex gap-3.5 px-5 py-[18px]">
