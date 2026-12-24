@@ -54,8 +54,10 @@ export const credentials = [
 // Posts worth surfacing: everything except housekeeping ("meta") posts. Newest first.
 export const articles = posts.filter((p) => !p.tags.includes("meta"));
 
-export const fmtDate = (iso) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+// "2026-09-14" -> "Sept 2026". Written out by hand: the first toLocaleDateString call blocks a phone
+// for about 200 ms while the browser loads its locale data.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+export const fmtDate = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 
 // What a post list shows in place of the date: "Coming soon" for drafts.
 export const postWhen = (p) => (p.draft ? "Coming soon" : fmtDate(p.date));

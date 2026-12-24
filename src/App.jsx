@@ -19,6 +19,19 @@ import BlogPost from "./pages/BlogPost.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Contact from "./pages/Contact.jsx";
 
+// Created once, so opening the menu or search (or switching to the phone header) doesn't re-render the page.
+const pages = (
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/projects" element={<Projects />} />
+    <Route path="/career" element={<Experience />} />
+    <Route path="/research" element={<Publications />} />
+    <Route path="/blog" element={<Beyond />} />
+    <Route path="/blog/:slug" element={<BlogPost />} />
+    <Route path="/contact" element={<Contact />} />
+    <Route path="*" element={<NotFound />} />
+  </Routes>
+);
 
 export function Shell() {
   const { variant, isPhone } = useVariant();
@@ -70,16 +83,7 @@ export function Shell() {
       </a>
       <div className="relative z-[1]">
         <SiteHeader ref={menuButton} menuOpen={menuOpen} onMenu={() => setMenuOpen(true)} onSearch={openSearch} />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/career" element={<Experience />} />
-          <Route path="/research" element={<Publications />} />
-          <Route path="/blog" element={<Beyond />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        {pages}
         <SiteFooter />
       </div>
       {isPhone && <MobileMenu open={menuOpen} variant={variant} onClose={closeMenu} />}

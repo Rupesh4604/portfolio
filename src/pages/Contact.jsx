@@ -133,7 +133,7 @@ function ContactForm() {
 }
 
 export default function Contact() {
-  const time = useClock(site.timeZone);
+  const time = useClock(site.utcOffsetMinutes);
   const rows = [
     { label: "GitHub", value: `${links.github.split("/").pop()} ↗`, to: links.github },
     { label: "LinkedIn", value: "Profile ↗", to: links.linkedin },

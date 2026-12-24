@@ -18,7 +18,7 @@ const elsewhere = [
 ];
 
 function Clock() {
-  const time = useClock(site.timeZone);
+  const time = useClock(site.utcOffsetMinutes);
   return (
     <span>
       {site.city} · {time && <><time>{time}</time> </>}IST

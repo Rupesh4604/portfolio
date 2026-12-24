@@ -7,7 +7,7 @@ export const site = {
   email: "rupesh32003@gmail.com",
   cv: "/resume.pdf",
   city: "New Delhi",
-  timeZone: "Asia/Kolkata",
+  utcOffsetMinutes: 330, // IST, UTC+5:30
 };
 
 // Primary navigation.
