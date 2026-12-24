@@ -295,16 +295,14 @@ export default function Publications() {
               <span className="tag-line">{d.tag}</span>
               <h3 className="m-0 mt-3 text-[clamp(19px,1.8vw,22px)] font-medium leading-[1.3] tracking-[-0.015em]">{d.title}</h3>
               <p className="m-0 mt-2 max-w-[760px] text-base leading-[1.65] text-i2">{d.description}</p>
-              <p className="m-0 mt-2 text-[15px] text-mu">
-                Created by{" "}
-                {d.source.url ? (
+              {d.source && (
+                <p className="m-0 mt-2 text-[15px] text-mu">
+                  Created by{" "}
                   <SiteLink to={d.source.url} className="underline underline-offset-4 transition-colors hover:text-ac">
                     {d.source.label}
                   </SiteLink>
-                ) : (
-                  d.source.label
-                )}
-              </p>
+                </p>
+              )}
               {d.citedIn.map((c) => (
                 <p key={c.url} className="m-0 mt-3 max-w-[760px] text-[15px] leading-[1.6] text-i2">
                   <span className="text-ink">Used in:</span> {c.authors},{" "}

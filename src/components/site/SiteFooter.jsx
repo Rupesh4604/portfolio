@@ -7,10 +7,10 @@ import useClock from "../../hooks/useClock.js";
 import { site, nav, links } from "../../data/siteData.js";
 
 const year = new Date().getFullYear();
-const siteLinks = nav.filter((n) => n.label !== "Contact");
+// Google Scholar sits under Site so the two footer columns stay the same length.
+const siteLinks = [...nav.filter((n) => n.label !== "Contact"), { to: links.scholar, label: "Google Scholar" }];
 const elsewhere = [
   { to: links.github, label: "GitHub" },
-  { to: links.scholar, label: "Scholar" },
   { to: links.linkedin, label: "LinkedIn" },
   { to: links.kaggle, label: "Kaggle" },
   { to: links.huggingface, label: "Hugging Face" },
