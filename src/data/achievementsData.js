@@ -11,6 +11,11 @@
 
 export const achievements = [
   {
+    title: "Reviewer, IGARSS 2026",
+    description:
+      "Reviewed papers for the IEEE International Geoscience and Remote Sensing Symposium."
+  },
+  {
     title: "Top 3 percentile GATE 2024 (Computer Science)",
     description:
       "Top 3 percentile in GATE 2024 examination among 1.2 lakh+ candidates."

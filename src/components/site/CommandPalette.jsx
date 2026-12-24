@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { projects } from "../../data/projectsData";
 import { publications } from "../../data/publicationsData";
+import { datasets } from "../../data/datasetsData";
 import { site, nav, links } from "../../data/siteData";
 import { articles, venueName } from "../../lib/derived";
 import { slugify } from "../../lib/slug";
@@ -28,11 +29,13 @@ const ITEMS = [
     hint: `${venueName(p)}, ${p.year}`,
     keywords: p.venue,
   })),
+  ...datasets.map((d) => ({ group: "Research", label: d.title, to: d.url, hint: "Dataset", keywords: `kaggle ${d.description}` })),
   ...articles.map((p) => ({ group: "Writing", label: p.title, to: p.url, hint: p.draft ? "Coming soon" : "Post", keywords: p.tags.join(" ") })),
   { group: "Links", label: "GitHub", to: links.github, hint: "↗" },
   { group: "Links", label: "Google Scholar", to: links.scholar, hint: "↗" },
   { group: "Links", label: "LinkedIn", to: links.linkedin, hint: "↗" },
   { group: "Links", label: "ORCID", to: links.orcid, hint: "↗" },
+  { group: "Links", label: "Kaggle", to: links.kaggle, hint: "↗" },
   { group: "Links", label: "Download CV", to: site.cv, hint: "PDF" },
   { group: "Links", label: "Email", to: links.email, hint: site.email },
 ].map((it, id) => ({ ...it, id: `cmd-${id}` }));

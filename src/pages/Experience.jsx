@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { work, internships } from "../data/internshipData";
-// Highlights are switched off for now; restore this import with the block below to bring them back.
-// import { achievements, positions } from "../data/achievementsData";
+import { achievements, positions } from "../data/achievementsData";
 import { education } from "../data/educationData";
 import { tools } from "../data/careerData";
 import { site } from "../data/siteData";
@@ -41,14 +40,13 @@ const lead = [
   .filter(Boolean)
   .join(" ");
 
-// Highlights (achievements + the teaching role) are hidden for now. To bring them back,
-// uncomment this, the import above and the Highlights block in the aside.
-// const highlights = [
-//   ...achievements.map((a) => ({ title: a.title, sub: a.description })),
-//   ...positions
-//     .filter((p) => /teaching/i.test(p.title))
-//     .map((p) => ({ title: p.title, sub: `${p.organization} · ${p.duration}` })),
-// ];
+// Achievements plus the teaching role.
+const highlights = [
+  ...achievements.map((a) => ({ title: a.title, sub: a.description })),
+  ...positions
+    .filter((p) => /teaching/i.test(p.title))
+    .map((p) => ({ title: p.title, sub: `${p.organization} · ${when(p.duration)}` })),
+];
 
 const META = routeMeta("/career");
 
@@ -160,10 +158,9 @@ export default function Experience() {
           </section>
         </div>
 
-        <aside aria-label="Tools" className="min-w-0">
-          {/* Highlights, hidden for now (see the note at the top of this file):
+        <aside aria-label="Highlights and tools" className="min-w-0">
           <h2 className="m-0 mb-3.5 mt-3.5 text-sm font-normal text-mu">Highlights</h2>
-          <ul className="snap-row m-0 list-none lg:mx-0 lg:flex-col lg:overflow-visible lg:p-0">
+          <ul className="snap-row my-0 list-none lg:mx-0 lg:flex-col lg:overflow-visible lg:p-0">
             {highlights.map((h) => (
               <li key={h.title} className="cd w-[240px] px-6 py-[22px] lg:w-auto">
                 <div className="display text-[clamp(22px,2vw,26px)] leading-[1.1] tracking-[-0.02em]">{h.title}</div>
@@ -171,8 +168,7 @@ export default function Experience() {
               </li>
             ))}
           </ul>
-          */}
-          <h2 className="m-0 mb-3.5 mt-3.5 text-sm font-normal text-mu">Tools I use most</h2>
+          <h2 className="m-0 mb-3.5 mt-10 text-sm font-normal text-mu">Tools I use most</h2>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {tools.map((t) => (
               <li key={t} className="inline-flex h-[34px] items-center rounded-full border border-ln px-3.5 text-sm text-i2">
