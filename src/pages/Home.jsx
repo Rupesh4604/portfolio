@@ -12,7 +12,7 @@ import {
   articles,
   postWhen,
   paperCollections,
-  venueShort,
+  venueName,
 } from "../lib/derived";
 import useVariant from "../hooks/useVariant";
 import { slugify } from "../lib/slug";
@@ -45,7 +45,14 @@ const jsonLd = {
     { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Bombay" },
     { "@type": "CollegeOrUniversity", name: "National Institute of Technology Andhra Pradesh" },
   ],
-  sameAs: [links.github, links.linkedin, links.orcid, "https://medium.com/@rupesh32003", links.scholar],
+  sameAs: [
+    links.github,
+    links.linkedin,
+    links.orcid,
+    links.scholar,
+    "https://medium.com/@rupesh32003",
+    "https://x.com/RupeshKumar4604",
+  ],
   knowsAbout: [
     "Multimodal AI",
     "Vision-language models",
@@ -88,8 +95,8 @@ function Meta() {
 // Layout from the hybrid mock (rupesh_hybrid_portfolio.html): hero with portrait, three focus
 // areas, project cards, research list, writing notes. Facts (projects, papers, posts) come from src/data.
 
-// Three most recent papers, as in the mock; the full list lives on /research.
-const papersA = [...publications].sort((a, b) => Number(b.year) - Number(a.year)).slice(0, 3);
+// Three papers in the curated order of publicationsData (the U-Net paper last); the full list lives on /research.
+const papersA = publications.slice(0, 3);
 
 const FOCUS = [
   {
@@ -170,7 +177,7 @@ function HomeA() {
             </div>
             <h1 className="display m-0 mt-[clamp(14px,2.2vh,20px)] text-[clamp(38px,min(5.4vw,7.4vh),74px)] leading-[1.02] tracking-[-0.02em]">
               I build{" "}
-              <RotatingWord words={home.rotatingA} className="italic text-ac" suffix="," />
+              <RotatingWord words={home.rotatingA} className="italic text-ac" suffix="," />{" "}
               <br />
               and the systems that run them.
             </h1>
@@ -253,7 +260,7 @@ function HomeA() {
                 </h3>
                 <p className="m-0 mt-2 text-sm leading-[1.55] text-mu">{p.description}</p>
                 <div className="mt-2 flex flex-wrap gap-x-5 text-[13px] text-mu">
-                  {/* Same order on every card: external links with ↗, then Details → (on this site). */}
+                  {/* Two links per card: Website and GitHub, or GitHub and Details when there is no website. */}
                   {p.site && (
                     <SiteLink to={p.site} className="inline-flex min-h-10 items-center gap-1.5 hover:text-ac">
                       Website <span aria-hidden="true">↗</span>
@@ -271,9 +278,11 @@ function HomeA() {
                       Paper <span aria-hidden="true">↗</span>
                     </SiteLink>
                   )}
-                  <Link to={p.href} className="inline-flex min-h-10 items-center gap-1.5 hover:text-ac">
-                    Details <span aria-hidden="true">→</span>
-                  </Link>
+                  {!p.site && (
+                    <Link to={p.href} className="inline-flex min-h-10 items-center gap-1.5 hover:text-ac">
+                      Details <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </div>
               </div>
             </li>
@@ -285,7 +294,7 @@ function HomeA() {
         <div className="grid gap-7 border-t border-ln pt-10 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.5fr)] md:gap-0">
           <div className="md:border-r md:border-ln md:pr-10">
             <h2 id="research-a" className={h2A}>
-              Research &amp;
+              Research &amp;{" "}
               <br />
               Publications
             </h2>
@@ -303,7 +312,7 @@ function HomeA() {
                     <SiteLink to={x.link || x.doi || "/research"} className="text-ink hover:text-ac">{x.title}</SiteLink>
                   </h3>
                   <p className="m-0 mt-0.5 text-[13px] text-mu">
-                    {venueShort(x.venue)} · {x.year}
+                    {venueName(x)} · {x.year}
                   </p>
                 </div>
               </li>
@@ -454,9 +463,6 @@ function HomeC() {
 
 /* ───────────────────────── D · Bold (phone) ───────────────────────── */
 
-// "Journal of X, pp. 1–14" -> "Journal of X"
-const shortVenue = (v) => v.split(",")[0];
-
 // Phone home shows two papers: the quantum journal article as the card, the PReMI chapter as the row.
 const papersD = [
   publications.find((p) => p.title.startsWith("Quantum Convolutional")),
@@ -468,20 +474,24 @@ function HomeD() {
   return (
     <div className="pt-8">
       <h1 className="m-0 px-5 text-[clamp(44px,13vw,50px)] font-semibold leading-[0.98] tracking-[-0.046em]">
-        Data scientist.
+        {/* The {" "} here and in the rows below keep words apart in search snippets and text extraction. */}
+        Data scientist.{" "}
         <br />
-        AI engineer.
+        AI engineer.{" "}
         <RotatingWord words={home.rotatingD} mode="slide" className="text-ac" />
       </h1>
       <p className="m-0 mt-[18px] px-5 text-i2">
         {home.introD} Currently at {currentRole?.org ?? "Esri R&D"}.
       </p>
-      <div className="mt-[22px] px-5">
+      <div className="mt-[22px] flex flex-wrap gap-3 px-5">
         <SiteLink
           to="/contact"
           className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-[#3A3F44] px-[22px] text-[15px] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bg"
         >
           Get in touch →
+        </SiteLink>
+        <SiteLink to={site.cv} className="inline-flex min-h-[52px] items-center px-3 text-[15px] font-medium text-ac">
+          CV
         </SiteLink>
       </div>
 
@@ -503,9 +513,9 @@ function HomeD() {
                   onClick={() => setOpen(isOpen ? null : p.title)}
                   className="group grid w-full cursor-pointer grid-cols-[30px_minmax(0,1fr)_24px] items-center gap-3 border-0 bg-transparent py-4 text-left text-ink"
                 >
-                  <span className="self-start pt-[5px] text-[13px] text-mu">{String(n + 1).padStart(2, "0")}</span>
+                  <span className="self-start pt-[5px] text-[13px] text-mu">{String(n + 1).padStart(2, "0")}</span>{" "}
                   <span className="min-w-0">
-                    <span className="block text-[13px] text-ac">{p.tag}</span>
+                    <span className="block text-[13px] text-ac">{p.tag}</span>{" "}
                     <span className={`mt-0.5 block text-[21px] font-medium leading-[1.3] tracking-[-0.03em] group-hover:text-ac ${isOpen ? "text-ac" : ""}`}>
                       {p.title}
                     </span>
@@ -561,13 +571,13 @@ function HomeD() {
           to={papersD[0].link}
           className="group block rounded-card border border-ln bg-sf p-5 text-ink transition-colors hover:border-ac"
         >
-          <span className="block text-[13px] text-ac">{papersD[0].status}</span>
+          <span className="block text-[13px] text-ac">{papersD[0].status}</span>{" "}
           <span className="mt-2 block text-[22px] font-semibold leading-[1.2] tracking-[-0.03em] group-hover:text-ac">
             {papersD[0].title}
-          </span>
-          <span className="mt-2.5 block text-[15px] leading-[1.5] text-i2">{papersD[0].description}</span>
+          </span>{" "}
+          <span className="mt-2.5 block text-[15px] leading-[1.5] text-i2">{papersD[0].description}</span>{" "}
           <span className="mt-4 flex items-center justify-between gap-3 text-sm text-mu">
-            {shortVenue(papersD[0].venue)} · {papersD[0].year}
+            {venueName(papersD[0])} · {papersD[0].year}
             <span aria-hidden="true" className="text-ac">↗</span>
           </span>
         </SiteLink>
@@ -579,8 +589,8 @@ function HomeD() {
                 className="group grid grid-cols-[minmax(0,1fr)_24px] items-center gap-3 py-4 text-ink transition-[padding] duration-300 hover:pl-6"
               >
                 <span className="min-w-0">
-                  <span className="block text-[18px] font-medium leading-[1.3] tracking-[-0.02em] group-hover:text-ac">{p.title}</span>
-                  <span className="mt-1 block text-[13px] text-mu">{shortVenue(p.venue)} · {p.year}</span>
+                  <span className="block text-[18px] font-medium leading-[1.3] tracking-[-0.02em] group-hover:text-ac">{p.title}</span>{" "}
+                  <span className="mt-1 block text-[13px] text-mu">{venueName(p)} · {p.year}</span>
                 </span>
                 <span aria-hidden="true" className="text-mu">↗</span>
               </SiteLink>
@@ -602,10 +612,10 @@ function HomeD() {
             to={articles[0].url}
             className="group block rounded-card border border-ln bg-sf p-5 text-ink transition-colors hover:border-ac"
           >
-            <span className="block text-[13px] text-ac">Latest post</span>
+            <span className="block text-[13px] text-ac">Latest post</span>{" "}
             <span className="mt-2 block text-[24px] font-semibold leading-[1.15] tracking-[-0.035em] group-hover:text-ac">
               {articles[0].title}
-            </span>
+            </span>{" "}
             {articles[0].summary && (
               <span className="mt-2.5 block text-[15px] leading-[1.5] text-i2">{articles[0].summary}</span>
             )}

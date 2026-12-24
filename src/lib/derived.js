@@ -29,6 +29,8 @@ export const paperSplit = [
 
 // Short venue name: text before the first comma, without a trailing "(Publisher)".
 export const venueShort = (v = "") => v.split(",")[0].replace(/\s*\([^)]*\)\s*$/, "").trim();
+// A paper's venue in lists: its own `venueLabel` if set, else the short venue name.
+export const venueName = (p) => p.venueLabel || venueShort(p.venue);
 
 // "Esri R&D Center - GeoAI" -> "Esri R&D"
 export const currentRole = work[0]
@@ -45,7 +47,8 @@ export const latestDegree = education[0];
 export const credentials = [
   currentRole?.org,
   latestDegree && `${latestDegree.degreeShort}, ${latestDegree.short}`,
-  ...[...new Set(publications.map((p) => venueShort(p.venue)))],
+  // Conference papers are left out: their venue is a proceedings series, not a credential.
+  ...new Set(publications.filter((p) => p.status !== "Conference paper").map(venueName)),
 ].filter(Boolean);
 
 // Posts worth surfacing: everything except housekeeping ("meta") posts. Newest first.

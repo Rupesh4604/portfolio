@@ -1,5 +1,5 @@
 // abstract: the full published abstract. bib: BibTeX fields that differ from the display `venue`
-// (journal or booktitle, volume, number, pages, series, publisher); see src/lib/bibtex.js.
+// (journal or booktitle, volume, number, pages, series, publisher, year if it differs); see src/lib/bibtex.js.
 export const publications = [
   {
     title: "Quantum Convolutional Neural Network for Slum Classification using Sentinel-2 Imagery",
@@ -18,13 +18,16 @@ export const publications = [
   {
     title: "Enhancing Hyperspectral Imagery Classification using CNN and ViT",
     authors: "Rupesh Kumar Yadav Mediboyina, Rishika Ayyalapu, Sanjana Gose, B. N. Shashank, S. Nagesh Bhattu",
-    venue: "Pattern Recognition and Machine Intelligence (PReMI), Springer LNCS, pp. 323–332",
+    // Presented at PReMI 2025 (11-14 Dec 2025, Delhi), so the site shows 2025. Springer published the
+    // LNCS volume in April 2026, so the citation (bib.year) says 2026.
+    venue: "Pattern Recognition and Machine Intelligence (PReMI 2025), Springer LNCS, pp. 323–332",
+    venueLabel: "PReMI, Springer LNCS",
     year: "2025",
     status: "Conference chapter",
     description:
       "Study of CNN and Vision Transformer based approaches for hyperspectral image classification with spectral-spatial feature processing.",
     abstract: "Deep Learning Algorithms are becoming predominant in Remote sensing, particularly in Hyperspectral Images (HSI), while Convolutional Neural Networks (CNN) and their variations are widely employed due to their proficiency in extracting local features, their limitations in capturing sequential properties of spectral characteristics have led to increased attention on transformers. In computer vision, there’s a notable shift towards Vision Transformer (ViT)-based models. However, these models lack image-specific inductive bias, such as translational equivariance and locality. The application of transformers in HSI faces a critical challenge due to the absence of suitable pre-processing and optimization methods, significantly impacting the overall performance of the models. To address this, we adopt a ViT-based backbone and incorporate pre-processing strategies inspired by spectral–spatial residual networks (SSRN) to effectively extract and analyze the spectral and spatial features of hyperspectral data. By combining these techniques, the proposed model demonstrates a significant improvement in accuracy, even when trained on fewer samples compared to previous approaches. The implementation code is available at github.com/ShashNagendra/HSI-Image-Classification-using-CNN-and-ViT.",
-    bib: { booktitle: "Pattern Recognition and Machine Intelligence (PReMI)", series: "Lecture Notes in Computer Science", pages: "323--332", publisher: "Springer" },
+    bib: { booktitle: "Pattern Recognition and Machine Intelligence (PReMI 2025)", series: "Lecture Notes in Computer Science", pages: "323--332", year: "2026", publisher: "Springer" },
     doi: "https://doi.org/10.1007/978-3-032-18477-1_34",
     link: "https://link.springer.com/chapter/10.1007/978-3-032-18477-1_34",
     tags: ["Hyperspectral Imaging", "Vision Transformers", "Remote Sensing"]

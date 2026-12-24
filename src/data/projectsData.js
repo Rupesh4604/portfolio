@@ -20,7 +20,7 @@ export const projects = [
       "Engineered a LangChain and Google Gemini powered multi-agent system with intelligent query triage, dual-source RAG (Parent-Child retrieval, query expansion, Flashrank re-ranking), dynamic tool-use for internal/external data access, and guardrail validation for reliable, domain-specific query handling.",
     techStack: ["LangChain", "Gemini", "FAISS", "RAG"],
     link: "https://github.com/Rupesh4604/Intelligent-Multi-Agent-Knowledge-Assistant",
-    image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/agent.png",
+    image: "/projects/multi-agent-assistant.webp",
     home: true,
     featured: { cta: "View on GitHub" },
   },
@@ -49,7 +49,7 @@ export const projects = [
       + "<p>On Indian Pines, the training pixels were drawn at random across the scene, so training and test pixels can be neighbours.</p>",
     techStack: ["PyTorch", "Vision Transformer", "Hyperspectral"],
     link: "https://link.springer.com/chapter/10.1007/978-3-032-18477-1_34",
-    image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/arch.jpg",
+    image: "/projects/hyperspectral-cnn-vit.webp",
     featured: { cta: "Read the paper", paper: "Enhancing Hyperspectral Imagery Classification using CNN and ViT" },
   },
   {
@@ -83,7 +83,7 @@ export const projects = [
       + "<p>The model reaches 94.8% test accuracy and an F1 score of 0.933, ahead of a comparable classical CNN. Published in Quantum Information Processing.</p>",
     techStack: ["TensorFlow Quantum", "Cirq", "Sentinel-2"],
     link: "https://link.springer.com/article/10.1007/s11128-026-05134-z",
-    image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/mqcnn.png",
+    image: "/projects/quantum-cnn.webp",
   },
   {
     title: "3D CNN for slum classification",
@@ -94,7 +94,7 @@ export const projects = [
       "<p>A PyTorch 3D convolutional network that treats the spectral bands of Sentinel-2 imagery as a third dimension, so spectral and spatial patterns are learned together. It predicts patch by patch and stitches the results back into a full map of slum boundaries.</p>",
     techStack: ["PyTorch", "3D CNN", "Sentinel-2"],
     link: "",
-    image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/cnn.png",
+    image: "/projects/3d-cnn.webp",
   },
   {
     title: "Rib segmentation with FPN and U-Net++",
@@ -117,7 +117,7 @@ export const projects = [
       + "<p>It beats bicubic upscaling on PSNR, SSIM and a perceptual quality score.</p>",
     techStack: ["PyTorch", "CNN", "Super-resolution"],
     link: "https://github.com/Rupesh4604/Image-Super-Resolution",
-    image: "https://raw.githubusercontent.com/Rupesh4604/images/main/assets_portfolio/hr.png",
+    image: "/projects/super-resolution.webp",
   },
   {
     title: "Pedestrian tracking with YOLOv5 and DeepSORT",
@@ -161,8 +161,7 @@ export const projects = [
     longDescription:
       "<p>Checks stationarity and seasonality with ADF tests, ACF/PACF plots and decomposition, then compares ARIMA, SARIMA and LSTM forecasts. A stateful LSTM gives the best fit, with an RMSE of 10.3 and R² of 0.83.</p>",
     techStack: ["Statsmodels", "LSTM", "Pandas"],
-    link: "https://github.com/Rupesh4604/Time-Series-Forecasting-for-Financial-Markets",
-    image: "https://opengraph.githubassets.com/1/Rupesh4604/Time-Series-Forecasting-for-Financial-Markets",
+    link: "", // the repository is private
   },
   {
     title: "Emergency services and flood zones locator",

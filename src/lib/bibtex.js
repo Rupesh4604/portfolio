@@ -36,7 +36,7 @@ export function bibKey(p) {
       .split(/\s+/)
       .pop() || "paper";
   const word = (p.title.match(/[A-Za-z]{4,}/) || ["paper"])[0];
-  return `${first}${p.year}${word}`.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return `${first}${p.bib?.year || p.year}${word}`.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 // Fields in BibTeX order. `p.bib` (publicationsData) gives the clean venue name and the
@@ -52,7 +52,7 @@ export function toBibtex(p) {
     ["volume", b.volume],
     ["number", b.number],
     ["pages", b.pages],
-    ["year", p.year],
+    ["year", b.year || p.year],
     ["publisher", b.publisher],
     ["doi", (p.doi || "").replace(/^https?:\/\/(dx\.)?doi\.org\//, "")],
     ["url", p.link || p.doi],

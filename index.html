@@ -121,10 +121,10 @@
         "sameAs": [
           "https://github.com/Rupesh4604",
           "https://www.linkedin.com/in/mediboyina-rupesh-kumar-yadav-8b7a14205/",
-          "https://x.com/RupeshKumar4604",
+          "https://orcid.org/0000-0001-7148-0660",
           "https://scholar.google.com/citations?user=3uXHnsAAAAAJ&hl=en",
-          "https://rupesh4604.github.io/",
-          "https://geofm.rupeshmediboyina.dev/"
+          "https://medium.com/@rupesh32003",
+          "https://x.com/RupeshKumar4604"
         ]
       }
     </script>
@@ -158,13 +158,13 @@
 
     <script>
       (() => {
-        // The visitor's toggle choice wins; otherwise dark on phones (touch, under 600px), light elsewhere.
+        // The visitor's toggle choice wins; light is the default on every device.
         const root = document.documentElement;
         root.classList.add("js");
         let saved = null;
         try { saved = localStorage.getItem("theme"); } catch {}
         const phone = matchMedia("(max-width: 599.98px) and (pointer: coarse)").matches;
-        const dark = saved ? saved === "dark" : phone;
+        const dark = saved === "dark";
         root.classList.toggle("dark", dark);
         if (dark) document.querySelector('meta[name="theme-color"]').content = phone ? "#0B0C0D" : "#0A0D10";
       })();

@@ -100,7 +100,7 @@ function Meta() {
               name: publication.title,
               headline: publication.title,
               author: { "@type": "Person", name: "M Rupesh Kumar Yadav" },
-              datePublished: publication.year || undefined,
+              datePublished: publication.bib?.year || publication.year || undefined,
               publisher: publication.venue || undefined,
               url: publication.link || publication.doi || undefined,
               sameAs: publication.doi || undefined,

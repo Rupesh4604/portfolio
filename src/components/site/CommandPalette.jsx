@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { projects } from "../../data/projectsData";
 import { publications } from "../../data/publicationsData";
 import { site, nav, links } from "../../data/siteData";
-import { articles, venueShort } from "../../lib/derived";
+import { articles, venueName } from "../../lib/derived";
 import { slugify } from "../../lib/slug";
 import useFocusTrap from "../../hooks/useFocusTrap";
 import { SearchIcon } from "./Icons.jsx";
@@ -25,7 +25,7 @@ const ITEMS = [
     group: "Research",
     label: p.title,
     to: p.link || p.doi || "/research",
-    hint: `${venueShort(p.venue)}, ${p.year}`,
+    hint: `${venueName(p)}, ${p.year}`,
     keywords: p.venue,
   })),
   ...articles.map((p) => ({ group: "Writing", label: p.title, to: p.url, hint: p.draft ? "Coming soon" : "Post", keywords: p.tags.join(" ") })),

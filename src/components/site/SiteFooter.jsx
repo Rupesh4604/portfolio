@@ -137,7 +137,7 @@ function FooterA({ isPhone }) {
         <div className="wrap grid max-w-[1240px] grid-cols-2 gap-10 py-[clamp(44px,5vw,64px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.55fr)_minmax(0,.55fr)] lg:gap-0">
           <div className="col-span-2 lg:col-span-1 lg:border-r lg:border-[#DEDED7] lg:pr-12">
             <p className="display m-0 text-[clamp(40px,4.6vw,64px)] leading-[1.04]">
-              Have a problem worth
+              Have a problem worth{" "}
               <br />
               working on together?
             </p>
