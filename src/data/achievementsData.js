@@ -9,8 +9,10 @@
 //   highlights: ["Point A", "Point B"]
 // }
 
+// Only entries with `show: true` appear on /career.
 export const achievements = [
   {
+    show: true,
     title: "Reviewer, IGARSS 2026",
     description:
       "Reviewed papers for the IEEE International Geoscience and Remote Sensing Symposium."

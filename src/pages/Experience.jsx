@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { work, internships } from "../data/internshipData";
-import { achievements, positions } from "../data/achievementsData";
+import { achievements } from "../data/achievementsData";
 import { education } from "../data/educationData";
 import { tools } from "../data/careerData";
 import { site } from "../data/siteData";
@@ -40,13 +40,7 @@ const lead = [
   .filter(Boolean)
   .join(" ");
 
-// Achievements plus the teaching role.
-const highlights = [
-  ...achievements.map((a) => ({ title: a.title, sub: a.description })),
-  ...positions
-    .filter((p) => /teaching/i.test(p.title))
-    .map((p) => ({ title: p.title, sub: `${p.organization} · ${when(p.duration)}` })),
-];
+const highlights = achievements.filter((a) => a.show);
 
 const META = routeMeta("/career");
 
@@ -160,11 +154,11 @@ export default function Experience() {
 
         <aside aria-label="Highlights and tools" className="min-w-0">
           <h2 className="m-0 mb-3.5 mt-3.5 text-sm font-normal text-mu">Highlights</h2>
-          <ul className="snap-row my-0 list-none lg:mx-0 lg:flex-col lg:overflow-visible lg:p-0">
+          <ul className="m-0 grid list-none gap-3 p-0">
             {highlights.map((h) => (
-              <li key={h.title} className="cd w-[240px] px-6 py-[22px] lg:w-auto">
+              <li key={h.title} className="cd px-6 py-[22px]">
                 <div className="display text-[clamp(22px,2vw,26px)] leading-[1.1] tracking-[-0.02em]">{h.title}</div>
-                <div className="mt-1.5 text-[15px] text-i2">{h.sub}</div>
+                <div className="mt-1.5 text-[15px] text-i2">{h.description}</div>
               </li>
             ))}
           </ul>
