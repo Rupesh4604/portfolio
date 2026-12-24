@@ -23,6 +23,7 @@ export const links = {
   github: "https://github.com/Rupesh4604",
   scholar: "https://scholar.google.com/citations?user=3uXHnsAAAAAJ&hl=en",
   kaggle: "https://www.kaggle.com/rupeshkumaryadav",
+  huggingface: "https://huggingface.co/Rupeshkumar03",
   linkedin: "https://www.linkedin.com/in/mediboyina-rupesh-kumar-yadav-8b7a14205/",
   orcid: "https://orcid.org/0000-0001-7148-0660",
   email: `mailto:${site.email}`,

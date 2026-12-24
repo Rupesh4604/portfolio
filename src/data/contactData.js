@@ -1,7 +1,7 @@
 // Contact page copy. Edit freely.
 export const contact = {
   title: "Get in touch",
-  lead: "Email is the best way to reach me. Tell me what you're working on and how I can help, and I'll reply within a few days.",
+  lead: "Email is the quickest way to reach me. Tell me a little about what you're working on and I'll reply within a few days.",
   status: "Open to research collaborations and applied AI projects",
   reasonsTitle: "What you can write to me about",
   reasons: [

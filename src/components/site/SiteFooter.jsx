@@ -12,6 +12,8 @@ const elsewhere = [
   { to: links.github, label: "GitHub" },
   { to: links.scholar, label: "Scholar" },
   { to: links.linkedin, label: "LinkedIn" },
+  { to: links.kaggle, label: "Kaggle" },
+  { to: links.huggingface, label: "Hugging Face" },
   { to: site.cv, label: "CV" },
 ];
 
@@ -193,12 +195,14 @@ function FooterCSlim() {
     { to: links.github, label: "GitHub" },
     { to: links.scholar, label: "Scholar" },
     { to: links.linkedin, label: "LinkedIn" },
+    { to: links.kaggle, label: "Kaggle" },
+    { to: links.huggingface, label: "Hugging Face" },
   ];
   return (
     <footer className="relative mt-[clamp(96px,11vw,160px)] border-t border-ln">
       <div className="wrap flex flex-wrap justify-between gap-4 pb-9 pt-7 text-sm text-mu">
         <span>© {year} {site.name}</span>
-        <nav aria-label="Elsewhere" className="flex gap-6">
+        <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-6 gap-y-2">
           {items.map((l) => (
             <SiteLink key={l.label} to={l.to} className="inline-flex min-h-6 items-center transition-colors hover:text-ink">
               {l.label}

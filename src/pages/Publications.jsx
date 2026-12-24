@@ -240,6 +240,7 @@ export default function Publications() {
             { to: links.scholar, label: "Google Scholar ↗" },
             { to: links.orcid, label: "ORCID ↗" },
             { to: links.kaggle, label: "Kaggle ↗" },
+            { to: links.huggingface, label: "Hugging Face ↗" },
           ].map((l) => (
             <SiteLink
               key={l.label}

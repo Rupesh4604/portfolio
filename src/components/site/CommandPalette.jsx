@@ -36,6 +36,7 @@ const ITEMS = [
   { group: "Links", label: "LinkedIn", to: links.linkedin, hint: "↗" },
   { group: "Links", label: "ORCID", to: links.orcid, hint: "↗" },
   { group: "Links", label: "Kaggle", to: links.kaggle, hint: "↗" },
+  { group: "Links", label: "Hugging Face", to: links.huggingface, hint: "↗" },
   { group: "Links", label: "Download CV", to: site.cv, hint: "PDF" },
   { group: "Links", label: "Email", to: links.email, hint: site.email },
 ].map((it, id) => ({ ...it, id: `cmd-${id}` }));

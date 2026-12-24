@@ -51,6 +51,7 @@ const jsonLd = {
     links.orcid,
     links.scholar,
     links.kaggle,
+    links.huggingface,
     "https://medium.com/@rupesh32003",
     "https://x.com/RupeshKumar4604",
   ],

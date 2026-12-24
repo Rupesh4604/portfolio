@@ -78,7 +78,7 @@ function ContactForm() {
     e.preventDefault();
     const n = {};
     if (!v.name.trim()) n.name = "Enter your name";
-    if (!EMAIL_RE.test(v.email.trim())) n.email = "Enter a valid email, like ada@company.com";
+    if (!EMAIL_RE.test(v.email.trim())) n.email = "Enter a valid email, like you@example.com";
     if (v.msg.trim().length < 10) n.msg = "Write at least a sentence";
     setErr(n);
     const first = ["name", "email", "msg"].find((k) => n[k]);
@@ -118,8 +118,8 @@ function ContactForm() {
     <form noValidate onSubmit={submit} className="cd p-[clamp(24px,3vw,40px)]" aria-labelledby="cf-title">
       <h2 id="cf-title" className="m-0 text-[22px] font-medium tracking-[-0.015em]">{contact.formTitle}</h2>
       <p className="m-0 mb-6 mt-2 text-sm leading-[1.55] text-i2">{contact.formNote}</p>
-      {field("name", "Name", { autoComplete: "name", placeholder: "Ada Lovelace" })}
-      {field("email", "Email", { type: "email", autoComplete: "email", placeholder: "ada@company.com" })}
+      {field("name", "Name", { autoComplete: "name", placeholder: "Your name" })}
+      {field("email", "Email", { type: "email", autoComplete: "email", placeholder: "you@example.com" })}
       {field("msg", "Message", { rows: 6, placeholder: "What are you working on?", style: { resize: "vertical" } }, "textarea")}
       <button
         type="submit"
@@ -138,6 +138,8 @@ export default function Contact() {
     { label: "GitHub", value: `${links.github.split("/").pop()} ↗`, to: links.github },
     { label: "LinkedIn", value: "Profile ↗", to: links.linkedin },
     { label: "Google Scholar", value: "Profile ↗", to: links.scholar },
+    { label: "Kaggle", value: `${links.kaggle.split("/").pop()} ↗`, to: links.kaggle },
+    { label: "Hugging Face", value: `${links.huggingface.split("/").pop()} ↗`, to: links.huggingface },
   ];
   return (
     <Page className="page-enter">
