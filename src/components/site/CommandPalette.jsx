@@ -37,22 +37,19 @@ const ITEMS = [
   { group: "Links", label: "Email", to: links.email, hint: site.email },
 ].map((it, id) => ({ ...it, id: `cmd-${id}` }));
 
+// Mounted only while open, so every opening starts with an empty search.
 export default function CommandPalette({ open, onClose }) {
+  return open ? <Palette onClose={onClose} /> : null;
+}
+
+function Palette({ onClose }) {
   const navigate = useNavigate();
   const panel = useRef(null);
   const input = useRef(null);
   const list = useRef(null);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
-  useFocusTrap(panel, open, onClose, input);
-
-  // Reset every time it opens.
-  useEffect(() => {
-    if (open) {
-      setQ("");
-      setActive(0);
-    }
-  }, [open]);
+  useFocusTrap(panel, true, onClose, input);
 
   const hits = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -67,8 +64,6 @@ export default function CommandPalette({ open, onClose }) {
   useEffect(() => {
     list.current?.querySelector(`[data-idx="${idx}"]`)?.scrollIntoView({ block: "nearest" });
   }, [idx]);
-
-  if (!open) return null;
 
   const go = (it) => {
     onClose();

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { clean } from "../lib/sanitize";
@@ -201,20 +201,33 @@ function ProjectRow({ p, open, onToggle }) {
   );
 }
 
+const noSubscribe = () => () => {};
+
 export default function Projects() {
-  const { hash } = useLocation();
+  const location = useLocation();
+  // The prerendered page cannot know the #hash, so ignore it until hydration is done;
+  // otherwise the first render would not match the HTML and the row would stay closed.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const hash = hydrated ? location.hash : "";
   const [cat, setCat] = useState(ALL);
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState(() => (hash ? { [hash.slice(1)]: true } : {}));
+  const [open, setOpen] = useState({});
 
-  // Deep link from Home (/projects#slug): open and scroll to that row.
+  // Deep link (/projects#slug): open that row, and drop any filter or search that would hide it.
+  const [seenHash, setSeenHash] = useState("");
+  if (hash !== seenHash) {
+    setSeenHash(hash);
+    if (hash) {
+      setCat(ALL);
+      setQ("");
+      setOpen((o) => ({ ...o, [hash.slice(1)]: true }));
+    }
+  }
+
+  // Then scroll to it.
   useEffect(() => {
     if (!hash) return;
     const id = hash.slice(1);
-    // A deep link must be visible: drop any filter or search that would hide it.
-    setCat(ALL);
-    setQ("");
-    setOpen((o) => ({ ...o, [id]: true }));
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
   }, [hash]);
 

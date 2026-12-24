@@ -57,9 +57,7 @@ export function Shell() {
   }, [pathname]);
 
   // Leaving phone width closes the sheet.
-  useEffect(() => {
-    if (!isPhone) setMenuOpen(false);
-  }, [isPhone]);
+  if (!isPhone && menuOpen) setMenuOpen(false);
 
   return (
     <div className="relative min-h-screen bg-bg text-ink">
