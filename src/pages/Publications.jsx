@@ -290,16 +290,20 @@ export default function Publications() {
         <h2 id="data" className="m-0 mb-2 text-sm font-normal text-mu">Datasets</h2>
         {datasets.map((d) => (
           <article key={d.url} className="grid gap-x-8 md:grid-cols-[180px_minmax(0,1fr)]">
-            <div className="display mt-8 text-[28px] leading-none tracking-[-0.02em] text-mu md:mt-0 md:pt-8">Kaggle</div>
+            <div className="display mt-8 text-[28px] leading-none tracking-[-0.02em] text-mu md:mt-0 md:pt-8">{d.host}</div>
             <div className="border-t border-ln py-7 max-md:border-0 max-md:pt-4">
-              <span className="tag-line">{d.downloads}</span>
+              <span className="tag-line">{d.tag}</span>
               <h3 className="m-0 mt-3 text-[clamp(19px,1.8vw,22px)] font-medium leading-[1.3] tracking-[-0.015em]">{d.title}</h3>
               <p className="m-0 mt-2 max-w-[760px] text-base leading-[1.65] text-i2">{d.description}</p>
               <p className="m-0 mt-2 text-[15px] text-mu">
                 Created by{" "}
-                <SiteLink to={d.source.url} className="underline underline-offset-4 transition-colors hover:text-ac">
-                  {d.source.label}
-                </SiteLink>
+                {d.source.url ? (
+                  <SiteLink to={d.source.url} className="underline underline-offset-4 transition-colors hover:text-ac">
+                    {d.source.label}
+                  </SiteLink>
+                ) : (
+                  d.source.label
+                )}
               </p>
               {d.citedIn.map((c) => (
                 <p key={c.url} className="m-0 mt-3 max-w-[760px] text-[15px] leading-[1.6] text-i2">
@@ -311,7 +315,7 @@ export default function Publications() {
                 </p>
               ))}
               <div className="mt-2">
-                <SiteLink to={d.url} className="lk">Open on Kaggle ↗</SiteLink>
+                <SiteLink to={d.url} className="lk">Open on {d.host} ↗</SiteLink>
               </div>
             </div>
           </article>

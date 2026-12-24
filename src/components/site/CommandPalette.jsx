@@ -29,7 +29,7 @@ const ITEMS = [
     hint: `${venueName(p)}, ${p.year}`,
     keywords: p.venue,
   })),
-  ...datasets.map((d) => ({ group: "Research", label: d.title, to: d.url, hint: "Dataset", keywords: `kaggle ${d.description}` })),
+  ...datasets.map((d) => ({ group: "Research", label: d.title, to: d.url, hint: "Dataset", keywords: `${d.host} ${d.description}` })),
   ...articles.map((p) => ({ group: "Writing", label: p.title, to: p.url, hint: p.draft ? "Coming soon" : "Post", keywords: p.tags.join(" ") })),
   { group: "Links", label: "GitHub", to: links.github, hint: "↗" },
   { group: "Links", label: "Google Scholar", to: links.scholar, hint: "↗" },
