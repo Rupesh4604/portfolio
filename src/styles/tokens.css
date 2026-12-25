@@ -24,8 +24,8 @@
   --err: #B42318;
   --hdr-bg: rgba(247, 247, 244, .86);
 
-  --font-sans: "Geist Variable", "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Geist Variable", "Geist", "Geist Fallback", "Geist Fallback Android", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", "Instrument Serif Fallback Android", Georgia, serif;
   --display-weight: 400;
   --display-tracking: -0.015em;
   --h1-page: clamp(56px, 7vw, 104px);
@@ -60,7 +60,7 @@
     --err: #FF9B8F;
     --hdr-bg: rgba(18, 22, 26, .55);
 
-    --font-display: "Geist Variable", "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Geist Variable", "Geist", "Geist Fallback", "Geist Fallback Android", ui-sans-serif, system-ui, sans-serif;
     --display-weight: 500;
     --display-tracking: -0.035em;
     --h1-page: clamp(48px, 5.6vw, 84px);
@@ -95,7 +95,7 @@
     --hdr-bg: rgba(11, 12, 13, .9);
     --on-band: #06201E;       /* text on the teal footer band */
 
-    --font-display: "Geist Variable", "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Geist Variable", "Geist", "Geist Fallback", "Geist Fallback Android", ui-sans-serif, system-ui, sans-serif;
     --display-weight: 600;
     --display-tracking: -0.045em;
     --h1-page: 56px;

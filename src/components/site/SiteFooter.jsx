@@ -117,24 +117,25 @@ function PhoneBase({ tinted }) {
 }
 
 /* A · Editorial */
-function FooterA({ isPhone }) {
-  if (isPhone) {
-    return (
-      <footer className="mt-[clamp(96px,11vw,160px)] px-3">
-        <div className="rounded-[20px] border border-ln bg-bg-2 px-5 pb-6 pt-8">
-          <p className="display m-0 text-[32px] leading-[1.08]">Have a problem worth working on together?</p>
-          <SiteLink to={links.email} className="mt-3 inline-flex min-h-11 items-center text-base text-ac hover:text-ac-hover">
-            Email me →
-          </SiteLink>
-          <EmailCopy className="mt-1" />
-        </div>
-        <PhoneBase />
-      </footer>
-    );
-  }
+function FooterAPhone() {
+  return (
+    <footer className="only-phone mt-[clamp(96px,11vw,160px)] px-3">
+      <div className="rounded-[20px] border border-ln bg-bg-2 px-5 pb-6 pt-8">
+        <p className="display m-0 text-[32px] leading-[1.08]">Have a problem worth working on together?</p>
+        <SiteLink to={links.email} className="mt-3 inline-flex min-h-11 items-center text-base text-ac hover:text-ac-hover">
+          Email me →
+        </SiteLink>
+        <EmailCopy className="mt-1" />
+      </div>
+      <PhoneBase />
+    </footer>
+  );
+}
+
+function FooterA() {
   // Rounded inset card (hybrid mock): CTA | divider | link columns; © and clock sit below the card.
   return (
-    <footer className="mt-[clamp(96px,10vw,152px)] px-[clamp(12px,2vw,28px)] pb-6">
+    <footer className="only-wide mt-[clamp(96px,10vw,152px)] px-[clamp(12px,2vw,28px)] pb-6">
       <div className="mx-auto max-w-[1400px] rounded-[22px] border border-ln bg-bg-2">
         <div className="wrap grid max-w-[1240px] grid-cols-2 gap-10 py-[clamp(44px,5vw,64px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.55fr)_minmax(0,.55fr)] lg:gap-0">
           <div className="col-span-2 lg:col-span-1 lg:border-r lg:border-[#DEDED7] lg:pr-12">
@@ -233,9 +234,14 @@ function FooterD() {
 }
 
 export default function SiteFooter() {
-  const { variant, isPhone } = useVariant();
+  const { variant, phone, wide } = useVariant(); // both true in the prerendered page
   const { pathname } = useLocation();
   if (variant === "C") return pathname === "/" ? <FooterC /> : <FooterCSlim />;
   if (variant === "D") return <FooterD />;
-  return <FooterA isPhone={isPhone} />;
+  return (
+    <>
+      {wide && <FooterA />}
+      {phone && <FooterAPhone />}
+    </>
+  );
 }

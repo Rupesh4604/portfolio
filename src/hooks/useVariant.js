@@ -24,15 +24,19 @@ function subscribe(callback) {
   };
 }
 
+// The prerendered HTML can't know the screen width ("?"), so while it is on screen `phone` and `wide`
+// are both true: the header and footer render both layouts, and the only-phone / only-wide classes
+// (src/input.css) show the right one. After hydration only the matching one stays.
 // Encode all inputs in one primitive so the snapshot is stable between calls.
 const snapshot = () =>
   (isDark() ? "d" : "l") + (mq(WIDE)?.matches ?? true ? "w" : "n") + (mq(PHONE)?.matches ? "p" : "o");
 
 export default function useVariant() {
-  const key = useSyncExternalStore(subscribe, snapshot, () => "lwo");
+  const key = useSyncExternalStore(subscribe, snapshot, () => "l?o");
   const dark = key[0] === "d";
   const isPhone = key[1] === "n";
   const phoneDevice = key[2] === "p";
   const variant = !dark ? "A" : phoneDevice ? "D" : "C";
-  return { variant, isPhone, dark };
+  const unknown = key[1] === "?";
+  return { variant, isPhone, dark, phone: isPhone || unknown, wide: !isPhone };
 }

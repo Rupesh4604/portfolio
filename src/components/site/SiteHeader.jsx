@@ -50,7 +50,7 @@ function HeaderA({ onSearch }) {
   const ib =
     "inline-flex h-11 w-11 items-center justify-center rounded-full text-i2 transition-colors hover:bg-[#ECECE7] hover:text-ink";
   return (
-    <header className="sticky top-0 z-40 border-b border-ln bg-hdr backdrop-blur-[14px]">
+    <header className="only-wide sticky top-0 z-40 border-b border-ln bg-hdr backdrop-blur-[14px]">
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <Link to="/" className="display whitespace-nowrap text-[21px] tracking-[-0.01em] text-ink">
           {site.name}
@@ -108,7 +108,7 @@ const HeaderPhone = forwardRef(function HeaderPhone({ variant, menuOpen, onMenu,
   const bold = variant === "D";
   const ib = `inline-flex h-12 w-12 items-center justify-center rounded-xl text-ink ${bold ? "border border-ln" : ""}`;
   return (
-    <header className={`sticky top-0 z-40 bg-hdr backdrop-blur-[16px] ${bold ? "" : "border-b border-ln"}`}>
+    <header className={`only-phone sticky top-0 z-40 bg-hdr backdrop-blur-[16px] ${bold ? "" : "border-b border-ln"}`}>
       <div className="flex h-[60px] items-center justify-between pl-5 pr-4">
         <Link
           to="/"
@@ -144,10 +144,13 @@ const HeaderPhone = forwardRef(function HeaderPhone({ variant, menuOpen, onMenu,
 });
 
 const SiteHeader = forwardRef(function SiteHeader({ menuOpen, onMenu, onSearch }, menuButtonRef) {
-  const { variant, isPhone } = useVariant();
-  if (isPhone) return <HeaderPhone ref={menuButtonRef} variant={variant} menuOpen={menuOpen} onMenu={onMenu} onSearch={onSearch} />;
-  if (variant === "C") return <HeaderC onSearch={onSearch} />;
-  return <HeaderA onSearch={onSearch} />;
+  const { variant, phone, wide } = useVariant(); // both true in the prerendered page
+  return (
+    <>
+      {wide && (variant === "C" ? <HeaderC onSearch={onSearch} /> : <HeaderA onSearch={onSearch} />)}
+      {phone && <HeaderPhone ref={menuButtonRef} variant={variant} menuOpen={menuOpen} onMenu={onMenu} onSearch={onSearch} />}
+    </>
+  );
 });
 
 export default SiteHeader;

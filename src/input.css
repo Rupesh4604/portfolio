@@ -3,12 +3,22 @@
 
 /* Stand-ins shown until the web fonts arrive: common system fonts scaled to the width and line
    height of Geist and Instrument Serif, so text does not move when the real fonts replace them.
-   size-adjust = average glyph width of the web font / the system font, measured on Home's hero text;
-   ascent and descent = the web font's own values divided by size-adjust. */
+   size-adjust = average glyph width of the web font / the system font, tuned so Home's first screen wraps the same at phone widths;
+   ascent and descent = the web font's own values divided by size-adjust.
+   Geist has two: its medium and heavier weights are wider. */
 @font-face {
   font-family: "Geist Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
-  font-weight: 100 900;
+  font-weight: 100 499;
+  size-adjust: 102%;
+  ascent-override: 98.5%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 500 900;
   size-adjust: 104%;
   ascent-override: 96.6%;
   descent-override: 28.4%;
@@ -26,9 +36,46 @@
   font-family: "Instrument Serif Fallback";
   src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic");
   font-style: italic;
-  size-adjust: 92.8%;
-  ascent-override: 106.7%;
-  descent-override: 33.4%;
+  size-adjust: 91%;
+  ascent-override: 108.8%;
+  descent-override: 34.1%;
+  line-gap-override: 0%;
+}
+
+/* The same for Android, which has neither Arial nor Times: Roboto and Noto Serif. */
+@font-face {
+  font-family: "Geist Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 499;
+  size-adjust: 102%;
+  ascent-override: 98.5%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 500 900;
+  size-adjust: 104%;
+  ascent-override: 96.6%;
+  descent-override: 28.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback Android";
+  src: local("Noto Serif"), local("NotoSerif");
+  size-adjust: 71.1%;
+  ascent-override: 139.2%;
+  descent-override: 43.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback Android";
+  src: local("Noto Serif Italic"), local("NotoSerif-Italic");
+  font-style: italic;
+  size-adjust: 79%;
+  ascent-override: 125.3%;
+  descent-override: 39.2%;
   line-gap-override: 0%;
 }
 
@@ -56,7 +103,7 @@
   --color-on-band: var(--on-band, #06201E);
 }
 @theme {
-  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", "Instrument Serif Fallback Android", Georgia, serif;
   --radius-card: 14px;
   --radius-btn: 8px;
   --ease-out: cubic-bezier(.2, .7, .2, 1);
@@ -68,13 +115,10 @@
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   html.dark { color-scheme: dark; } /* native controls and scrollbars follow the chosen theme */
-  /* The prerendered HTML is the light desktop layout. When JS runs (html.js) and the visitor
-     will get a different layout (dark mode or a phone), keep it hidden until the app takes over.
+  /* The prerendered HTML is the light layout. When JS runs (html.js) and the visitor uses dark
+     mode, keep it hidden until the app takes over.
      Bots and no-JS visitors never get html.js, so they always see it. */
   html.js.dark #root[data-ssr] { visibility: hidden; }
-  @media (max-width: 599.98px) {
-    html.js #root[data-ssr] { visibility: hidden; }
-  }
   body {
     margin: 0;
     background: var(--bg);
@@ -101,6 +145,10 @@
   @media (max-width: 599.98px) and (pointer: coarse) {
     html.dark .art-bold { display: block; }
   }
+  /* Header and footer: the prerendered HTML holds the phone and the wide version of each (useVariant.js).
+     px, not rem, to match the JS query exactly. */
+  @media (max-width: 599.98px) { .only-wide { display: none; } }
+  @media (min-width: 600px) { .only-phone { display: none; } }
   .wrap {
     max-width: var(--wrap);
     margin-inline: auto;
