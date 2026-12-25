@@ -26,6 +26,9 @@ import { ArtCarousel } from "../components/site/ProjectArt.jsx";
 import ScrollCue from "../components/site/ScrollCue.jsx";
 import { glass } from "../data/glassCopy";
 import { routeMeta } from "../lib/seo";
+import photo192 from "../assets/profile-192.webp";
+import photo288 from "../assets/profile-288.webp";
+import photo346 from "../assets/profile-346.webp";
 
 // The three `home` projects lead Home in every mode (same titles and text everywhere).
 const selected = homeProjects.map((p) => {
@@ -141,6 +144,14 @@ function GithubMark() {
   );
 }
 
+// Both portraits (phone and desktop) are always in the HTML. They share one srcset and sizes, so the
+// browser picks, and downloads, a single file. Resized from public/profile.jpg.
+const photo = {
+  src: photo346,
+  srcSet: `${photo192} 192w, ${photo288} 288w, ${photo346} 346w`,
+  sizes: "(min-width: 37.5rem) 270px, 96px",
+};
+
 const h2A = "display m-0 text-[clamp(30px,3.4vw,42px)] leading-[1.05] tracking-[-0.01em]";
 
 function HomeA() {
@@ -153,7 +164,7 @@ function HomeA() {
             <div className="flex items-center gap-4">
               {/* Decorative here: the desktop portrait below carries the alt text, so the page exposes one portrait. */}
               <img
-                src="/profile.jpg"
+                {...photo}
                 alt=""
                 aria-hidden="true"
                 width="96"
@@ -203,7 +214,7 @@ function HomeA() {
           <div className="hidden md:block md:w-full md:max-w-[min(270px,44vh)] md:justify-self-end">
             <div className="overflow-hidden rounded-[15px] bg-white pt-[11%] shadow-[0_14px_36px_rgba(28,41,32,.10)]">
               <img
-                src="/profile.jpg"
+                {...photo}
                 alt={`Portrait of ${site.name}`}
                 width="346"
                 height="486"

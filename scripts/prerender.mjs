@@ -31,6 +31,21 @@ function withPage(html, url) {
   return html;
 }
 
+// Fonts of the first screen, requested straight away instead of after the stylesheet has loaded, so the
+// headline doesn't change shape while people read it. Wide screens only: phones show nothing until the
+// app starts, and there the fonts would only compete with it. Home's headline also has an italic word.
+const FONTS = ['geist-latin-wght-normal', 'instrument-serif-latin-400-normal'];
+const HOME_FONTS = [...FONTS, 'instrument-serif-latin-400-italic'];
+
+function withFonts(html, files, fonts) {
+  const tags = fonts.map((name) => {
+    const file = files.find((f) => f.startsWith(`${name}-`) && f.endsWith('.woff2'));
+    if (!file) throw new Error(`Font file not found in dist/assets: ${name}`);
+    return `<link rel="preload" as="font" type="font/woff2" href="/assets/${file}" media="(min-width: 600px)" crossorigin />`;
+  });
+  return html.replace('<script type="module"', () => `${tags.join('\n    ')}\n    <script type="module"`);
+}
+
 const DIST = process.env.VITE_DIST_DIR || path.resolve('dist');
 
 function escapeHtml(s = '') {
@@ -112,8 +127,9 @@ async function main() {
   // npm runs this automatically after `build`; a second run would read an already-filled page.
   if (template.includes('data-ssr')) throw new Error('dist/index.html is already prerendered; run `npm run build` again');
 
+  const files = await fs.readdir(path.join(DIST, 'assets'));
   for (const route of routes) {
-    const html = withPage(applyMeta(template, route), route.path);
+    const html = withFonts(withPage(applyMeta(template, route), route.path), files, route.path === '/' ? HOME_FONTS : FONTS);
     const outDir = route.path === '/' ? DIST : path.join(DIST, route.path);
     await fs.mkdir(outDir, { recursive: true });
     const outFile = path.join(outDir, 'index.html');
@@ -127,7 +143,7 @@ async function main() {
     .replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
     .replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />')
     .replace(/<meta\s+name="googlebot"[^>]*>\s*/i, '');
-  notFound = withPage(notFound, '/404');
+  notFound = withFonts(withPage(notFound, '/404'), files, FONTS);
   await fs.writeFile(path.join(DIST, '404.html'), notFound, 'utf8');
   console.log('prerendered 404 → 404.html');
 }

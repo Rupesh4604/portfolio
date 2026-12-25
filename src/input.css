@@ -1,6 +1,37 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
+/* Stand-ins shown until the web fonts arrive: common system fonts scaled to the width and line
+   height of Geist and Instrument Serif, so text does not move when the real fonts replace them.
+   size-adjust = average glyph width of the web font / the system font, measured on Home's hero text;
+   ascent and descent = the web font's own values divided by size-adjust. */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 900;
+  size-adjust: 104%;
+  ascent-override: 96.6%;
+  descent-override: 28.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 86.4%;
+  ascent-override: 114.6%;
+  descent-override: 35.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic");
+  font-style: italic;
+  size-adjust: 92.8%;
+  ascent-override: 106.7%;
+  descent-override: 33.4%;
+  line-gap-override: 0%;
+}
+
 /* Theme is class-driven (html.dark), not media-query driven. */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -25,7 +56,7 @@
   --color-on-band: var(--on-band, #06201E);
 }
 @theme {
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
   --radius-card: 14px;
   --radius-btn: 8px;
   --ease-out: cubic-bezier(.2, .7, .2, 1);
